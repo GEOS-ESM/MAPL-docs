@@ -1,112 +1,63 @@
-! Public Export umbrella for the MAPL.mp_utils layer.
-! Re-exports only the symbols that are part of MAPL's public API
-! (i.e., entities carrying the MAPL_ prefix).
-! This is what mapl/MAPL.F90 imports from.
-module mapl_mp_utils_api
-   use mapl_ArrayReductions_mod, only: MAPL_AreaMean => AreaMean
-   use mapl_ArrayReductions_mod, only: MAPL_MaxMin => MaxMin
-   ! Import all PackedTime functions (both prefixed and unprefixed)
-   use mapl_PackedTime_mod,      only: MAPL_PackedDateCreate => PackedDateCreate, &
-                                       MAPL_PackedTimeCreate => PackedTimeCreate, &
-                                       MAPL_PackedDateTimeCreate => PackedDateTimeCreate, &
-                                       MAPL_ESMFTimeFromPacked => ESMFTimeFromPacked, &
-                                       MAPL_UnpackDate => UnpackDate, &
-                                       MAPL_UnpackTime => UnpackTime, &
-                                       MAPL_UnpackDateTime => UnpackDateTime
+! Export umbrella for the MAPL infrastructure/regridder_mgr layer.
+! Public API exposed to external consumers.
+module mapl_regridder_mgr_api
 
-   use mapl_StringTemplate_mod,  only: mapl_StrTemplate => StrTemplate
-   use mapl_StringTemplate_mod,  only: mapl_fill_grads_template => fill_grads_template
-   use mapl_StringTemplate_mod,  only: mapl_fill_grads_template_esmf => fill_grads_template_esmf
+   use mapl_Regridder_mod, only: mapl_Regridder => Regridder
+   use mapl_RegridderManager_mod, only: mapl_RegridderManager => RegridderManager
+   use mapl_RegridderManager_mod, only: mapl_regridder_manager => regridder_manager
+   use mapl_RegridderManager_mod, only: mapl_get_regridder_manager => get_regridder_manager
+   use mapl_RegridderSpec_mod, only: mapl_RegridderSpec => RegridderSpec
+   use mapl_RegridderMethods_mod, only: &
+        MAPL_REGRID_HINT_LOCAL => REGRID_HINT_LOCAL, &
+        MAPL_REGRID_HINT_FILE_WEIGHTS => REGRID_HINT_FILE_WEIGHTS, &
+        MAPL_REGRID_HINT_COMPUTE_TRANSPOSE => REGRID_HINT_COMPUTE_TRANSPOSE, &
+        MAPL_REGRID_METHOD_BILINEAR => REGRID_METHOD_BILINEAR, &
+        MAPL_REGRID_METHOD_BILINEAR_MONOTONIC => REGRID_METHOD_BILINEAR_MONOTONIC, &
+        MAPL_REGRID_METHOD_BILINEAR_ROTATE => REGRID_METHOD_BILINEAR_ROTATE, &
+        MAPL_REGRID_METHOD_CONSERVE => REGRID_METHOD_CONSERVE, &
+        MAPL_REGRID_METHOD_CONSERVE_MONOTONIC => REGRID_METHOD_CONSERVE_MONOTONIC, &
+        MAPL_REGRID_METHOD_VOTE => REGRID_METHOD_VOTE, &
+        MAPL_REGRID_METHOD_FRACTION => REGRID_METHOD_FRACTION, &
+        MAPL_REGRID_METHOD_CONSERVE_2ND => REGRID_METHOD_CONSERVE_2ND, &
+        MAPL_REGRID_METHOD_PATCH => REGRID_METHOD_PATCH, &
+        MAPL_REGRID_METHOD_NEAREST_STOD => REGRID_METHOD_NEAREST_STOD, &
+        MAPL_REGRID_METHOD_CONSERVE_HFLUX => REGRID_METHOD_CONSERVE_HFLUX, &
+        MAPL_UNSPECIFIED_REGRID_METHOD => UNSPECIFIED_REGRID_METHOD, &
+        mapl_regrid_method_string_to_int => regrid_method_string_to_int, &
+        mapl_regrid_method_int_to_string => regrid_method_int_to_string, &
+        mapl_generate_esmf_regrid_param => generate_esmf_regrid_param
 
-   use mapl_Shmem_mod, only: MAPL_GetNodeInfo => GetNodeInfo
-   use mapl_Shmem_mod, only: MAPL_CoresPerNodeGet => CoresPerNodeGet
-   use mapl_Shmem_mod, only: MAPL_InitializeShmem => InitializeShmem
-   use mapl_Shmem_mod, only: MAPL_FinalizeShmem => FinalizeShmem
-   use mapl_Shmem_mod, only: MAPL_AllocNodeArray => AllocNodeArray
-   use mapl_Shmem_mod, only: MAPL_DeAllocNodeArray => DeAllocNodeArray
-   use mapl_Shmem_mod, only: MAPL_ShmemAmOnFirstNode => ShmemAmOnFirstNode
-   use mapl_Shmem_mod, only: MAPL_SyncSharedMemory => SyncSharedMemory
-   use mapl_Shmem_mod, only: MAPL_BroadcastToNodes => BroadcastToNodes
-   use mapl_Shmem_mod, only: MAPL_AllocateShared => AllocateShared
-   use mapl_Shmem_mod, only: mapl_GetSharedMemory => GetSharedMemory
-   use mapl_Shmem_mod, only: mapl_ReleaseSharedMemory => ReleaseSharedMemory
-   use mapl_Shmem_mod, only: MAPL_GetNewRank => GetNewRank
-   use mapl_Shmem_mod, only: MAPL_NodeComm
-   use mapl_Shmem_mod, only: MAPL_NodeRootsComm
-   use mapl_Shmem_mod, only: MAPL_MyNodeNum
-   use mapl_Shmem_mod, only: MAPL_AmNodeRoot
-   use mapl_Shmem_mod, only: MAPL_ShmInitialized
-   use mapl_LoadBalancer_mod, only: MAPL_LoadBalancerRun => LoadBalancerRun, &
-                                   MAPL_LoadBalancerCreate => LoadBalancerCreate, &
-                                   MAPL_LoadBalancerDestroy => LoadBalancerDestroy, &
-                                   MAPL_LoadBalancerGet => LoadBalancerGet, &
-                                   MAPL_LOADBALANCER_DISTRIBUTE => LOADBALANCER_DISTRIBUTE, &
-                                   MAPL_LOADBALANCER_RETRIEVE => LOADBALANCER_RETRIEVE
-   ! Temporary pre-LoadBalancer aliases, to be removed once clients are updated.
-   use mapl_LoadBalancer_mod, only: MAPL_LoadBalanceRun => LoadBalancerRun, &
-                                   MAPL_LoadBalanceCreate => LoadBalancerCreate, &
-                                   MAPL_LoadBalanceDestroy => LoadBalancerDestroy, &
-                                   MAPL_LoadBalanceGet => LoadBalancerGet, &
-                                   MAPL_LOADBALANCE_DISTRIBUTE => LOADBALANCER_DISTRIBUTE, &
-                                   MAPL_LOADBALANCE_RETRIEVE => LOADBALANCER_RETRIEVE
+   use mapl_EsmfRegridder_mod, only: mapl_EsmfRegridderParam => EsmfRegridderParam
    implicit none
    private
 
-   ! Statistics
-   public :: MAPL_MaxMin
-   public :: MAPL_AreaMean
+   ! Regridder types
+   public :: mapl_Regridder
+   public :: mapl_RegridderManager
+   public :: mapl_regridder_manager
+   public :: mapl_get_regridder_manager
+   public :: mapl_RegridderSpec
+   public :: mapl_esmfRegridderParam
 
-   ! Time packing
-   public :: MAPL_UnpackTime
-   public :: MAPL_UnpackDate
-   public :: MAPL_UnpackDateTime
+   ! Regrid methods and hints
+   public :: MAPL_REGRID_HINT_LOCAL
+   public :: MAPL_REGRID_HINT_FILE_WEIGHTS
+   public :: MAPL_REGRID_HINT_COMPUTE_TRANSPOSE
+   public :: MAPL_REGRID_METHOD_BILINEAR
+   public :: MAPL_REGRID_METHOD_BILINEAR_MONOTONIC
+   public :: MAPL_REGRID_METHOD_BILINEAR_ROTATE
+   public :: MAPL_REGRID_METHOD_CONSERVE
+   public :: MAPL_REGRID_METHOD_CONSERVE_MONOTONIC
+   public :: MAPL_REGRID_METHOD_VOTE
+   public :: MAPL_REGRID_METHOD_FRACTION
+   public :: MAPL_REGRID_METHOD_CONSERVE_2ND
+   public :: MAPL_REGRID_METHOD_PATCH
+   public :: MAPL_REGRID_METHOD_NEAREST_STOD
+   public :: MAPL_REGRID_METHOD_CONSERVE_HFLUX
+   public :: MAPL_UNSPECIFIED_REGRID_METHOD
+   public :: mapl_regrid_method_string_to_int
+   public :: mapl_regrid_method_int_to_string
+   public :: mapl_generate_esmf_regrid_param
 
-   ! PackedTime functions with MAPL_ prefix
-   public :: MAPL_PackedDateCreate
-   public :: MAPL_PackedTimeCreate
-   public :: MAPL_PackedDateTimeCreate
-   public :: MAPL_ESMFTimeFromPacked
 
-   public :: mapl_StrTemplate
-
-   public :: mapl_fill_grads_template
-   public :: mapl_fill_grads_template_esmf
-
-   public :: MAPL_GetNodeInfo
-   public :: MAPL_CoresPerNodeGet
-   public :: MAPL_InitializeShmem
-   public :: MAPL_FinalizeShmem
-
-   public :: MAPL_AllocNodeArray
-   public :: MAPL_DeAllocNodeArray
-   public :: MAPL_ShmemAmOnFirstNode
-   public :: MAPL_SyncSharedMemory
-   public :: MAPL_BroadcastToNodes
-
-   public :: MAPL_AllocateShared
-   public :: MAPL_GetSharedMemory
-   public :: MAPL_ReleaseSharedMemory
-
-   public :: MAPL_GetNewRank
-   public :: MAPL_NodeComm
-   public :: MAPL_NodeRootsComm
-   public :: MAPL_MyNodeNum
-   public :: MAPL_AmNodeRoot
-   public :: MAPL_ShmInitialized
-
-   public :: MAPL_LoadBalancerRun
-   public :: MAPL_LoadBalancerCreate
-   public :: MAPL_LoadBalancerDestroy
-   public :: MAPL_LoadBalancerGet
-   public :: MAPL_LOADBALANCER_DISTRIBUTE
-   public :: MAPL_LOADBALANCER_RETRIEVE
-
-   ! Temporary aliases
-   public :: MAPL_LoadBalanceRun
-   public :: MAPL_LoadBalanceCreate
-   public :: MAPL_LoadBalanceDestroy
-   public :: MAPL_LoadBalanceGet
-   public :: MAPL_LOADBALANCE_DISTRIBUTE
-   public :: MAPL_LOADBALANCE_RETRIEVE
-
-end module mapl_mp_utils_api
+end module mapl_regridder_mgr_api

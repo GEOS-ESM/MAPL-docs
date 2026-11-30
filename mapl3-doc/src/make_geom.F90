@@ -1,41 +1,37 @@
 #include "MAPL.h"
 
-submodule (mapl_LatLonGeomFactory_mod) make_geom_smod
-
-   use mapl_GeomSpec_mod
-   use mapl_LonAxis_mod
-   use mapl_LatAxis_mod
-   use mapl_LatLonDecomposition_mod
-   use mapl_LatLonGeomSpec_mod
-   use mapl_MinMax_mod
+submodule (mapl_XYGeomSpec_mod) make_geom_smod
    use mapl_ErrorHandling_mod
-   use MAPL_Constants
-   use pFIO
-   use gFTL2_StringVector
+   use mapl_InternalConstants_mod
    use esmf
-   use mapl_KeywordEnforcer_mod, only: KE => KeywordEnforcer
-
-   implicit none (type, external)
+   implicit none
 
 contains
 
-   module function make_geom(this, geom_spec, rc) result(geom)
+   module function make_geom(this, rc) result(geom)
       type(ESMF_Geom) :: geom
-      class(LatLonGeomFactory), intent(in) :: this
-      class(GeomSpec), intent(in) :: geom_spec
+      class(XYGeomSpec), intent(in) :: this
       integer, optional, intent(out) :: rc
 
       integer :: status
+      type(ESMF_Grid) :: grid
+      character(:), allocatable :: name
 
-      select type (geom_spec)
-      type is (LatLonGeomSpec)
-         geom = typesafe_make_geom(geom_spec, _RC)
-      class default
-         _FAIL("geom_spec type not supported")
+      if (this%has_name()) name = this%get_name()
+      grid = create_basic_grid(this, _RC)
+
+      select case (this%get_coord_mode())
+      case (XY_COORD_ABI)
+         call fill_coordinates_abi(this, grid, _RC)
+      case default
+         call fill_coordinates(this, grid, _RC)
       end select
 
+      call add_mask(this, grid, _RC)
+
+      geom = ESMF_GeomCreate(grid=grid, _RC)
+
       _RETURN(_SUCCESS)
-      _UNUSED_DUMMY(this)
    end function make_geom
 
 end submodule make_geom_smod
