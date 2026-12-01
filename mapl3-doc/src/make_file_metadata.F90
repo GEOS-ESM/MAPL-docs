@@ -1,14 +1,12 @@
 #include "MAPL.h"
 
-submodule (mapl_LatLonGeomSpec_mod) make_file_metadata_smod
-
-   use mapl_LonAxis_mod
-   use mapl_LatAxis_mod
+submodule (mapl_XYGeomSpec_mod) make_file_metadata_smod
    use mapl_ErrorHandling_mod
-   use pFIO
    use mapl_KeywordEnforcer_mod, only: KE => KeywordEnforcer
-
-   implicit none (type, external)
+   use pfio
+   use esmf
+   use, intrinsic :: iso_fortran_env, only: REAL64
+   implicit none
 
 contains
 
@@ -16,34 +14,73 @@ contains
         result(file_metadata)
       use mapl_KeywordEnforcer_mod
       type(FileMetadata) :: file_metadata
-      class(LatLonGeomSpec), intent(in) :: this
+      class(XYGeomSpec), intent(in) :: this
       class(KE), optional, intent(in) :: unusable
       integer, optional, intent(in) :: chunksizes(:)
       integer, optional, intent(out) :: rc
 
-      type(LonAxis) :: lon_axis
-      type(LatAxis) :: lat_axis
+      integer :: im, jm, i
       type(Variable) :: v
+      real(kind=REAL64), allocatable :: fake_coord(:)
 
-      lon_axis = this%get_lon_axis()
-      lat_axis = this%get_lat_axis()
+      im = this%get_im_world()
+      jm = this%get_jm_world()
 
-      call file_metadata%add_dimension('lon', lon_axis%get_extent())
-      call file_metadata%add_dimension('lat', lat_axis%get_extent())
+      call file_metadata%add_dimension('Xdim', im)
+      call file_metadata%add_dimension('Ydim', jm)
 
-      ! Coordinate variables
-      v = Variable(type=PFIO_REAL64, dimensions='lon', chunksizes=chunksizes)
+      if (this%get_has_corners()) then
+         call file_metadata%add_dimension('XCdim', im+1)
+         call file_metadata%add_dimension('YCdim', jm+1)
+      end if
+
+      ! Fake 1-D coordinate variables for GrADS/Panoply compatibility
+      allocate(fake_coord(im))
+      do i = 1, im
+         fake_coord(i) = dble(i)
+      end do
+      v = Variable(type=PFIO_REAL64, dimensions='Xdim', chunksizes=chunksizes)
+      call v%add_attribute('long_name', 'Fake Longitude for GrADS Compatibility')
+      call v%add_attribute('units', 'degrees_east')
+      call v%add_const_value(UnlimitedEntity(fake_coord))
+      call file_metadata%add_variable('Xdim', v)
+      deallocate(fake_coord)
+
+      allocate(fake_coord(jm))
+      do i = 1, jm
+         fake_coord(i) = dble(i)
+      end do
+      v = Variable(type=PFIO_REAL64, dimensions='Ydim', chunksizes=chunksizes)
+      call v%add_attribute('long_name', 'Fake Latitude for GrADS Compatibility')
+      call v%add_attribute('units', 'degrees_north')
+      call v%add_const_value(UnlimitedEntity(fake_coord))
+      call file_metadata%add_variable('Ydim', v)
+      deallocate(fake_coord)
+
+      ! 2-D actual coordinate variables
+      v = Variable(type=PFIO_REAL64, dimensions='Xdim,Ydim', chunksizes=chunksizes)
       call v%add_attribute('long_name', 'longitude')
       call v%add_attribute('units', 'degrees_east')
-      call v%add_const_value(UnlimitedEntity(lon_axis%get_centers()))
+      call file_metadata%add_variable('lons', v)
 
-      call file_metadata%add_variable('lon', v)
-
-      v = Variable(type=PFIO_REAL64, dimensions='lat', chunksizes=chunksizes)
+      v = Variable(type=PFIO_REAL64, dimensions='Xdim,Ydim', chunksizes=chunksizes)
       call v%add_attribute('long_name', 'latitude')
       call v%add_attribute('units', 'degrees_north')
-      call v%add_const_value(UnlimitedEntity(lat_axis%get_centers()))
-      call file_metadata%add_variable('lat', v)
+      call file_metadata%add_variable('lats', v)
+
+      if (this%get_has_corners()) then
+         v = Variable(type=PFIO_REAL64, dimensions='XCdim,YCdim', chunksizes=chunksizes)
+         call v%add_attribute('long_name', 'longitude')
+         call v%add_attribute('units', 'degrees_east')
+         call file_metadata%add_variable('corner_lons', v)
+
+         v = Variable(type=PFIO_REAL64, dimensions='XCdim,YCdim', chunksizes=chunksizes)
+         call v%add_attribute('long_name', 'latitude')
+         call v%add_attribute('units', 'degrees_north')
+         call file_metadata%add_variable('corner_lats', v)
+      end if
+
+      call file_metadata%add_attribute('grid_type', 'XY')
 
       _RETURN(_SUCCESS)
       _UNUSED_DUMMY(unusable)
