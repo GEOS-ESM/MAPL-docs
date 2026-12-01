@@ -94,20 +94,20 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title=" 0.0% of total for procedures.">35 statements</a>
+                 title=" 0.0% of total for procedures.">45 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
               <i class="fa fa-code"></i>
-              <a href="../src/time_ave_util.F90"> Source File</a>
+              <a href="../src/Regrid_Util.F90"> Source File</a>
             </li>
         </ul>
       </div>
       <div class="col">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb justify-content-end mb-0">
-                <li class="breadcrumb-item"><a href='../sourcefile/time_ave_util.f90.html'>time_ave_util.F90</a></li>
-                <li class="breadcrumb-item"><a href='../program/time_ave.html'>time_ave</a></li>
+                <li class="breadcrumb-item"><a href='../sourcefile/regrid_util.f90.html'>Regrid_Util.F90</a></li>
+                <li class="breadcrumb-item"><a href='../program/regrid_util.html'>Regrid_Util</a></li>
             <li class="breadcrumb-item active" aria-current="page">get_file_times</li>
           </ol>
         </nav>
@@ -161,7 +161,7 @@
     </div>
     
     <div class="col-md-9" id='text'>
-    <h2> subroutine get_file_times(file_metadata, num_times, time_series, time_interval, yymmdd, hhmmss, rc)  
+    <h2> subroutine get_file_times(filename, itime, alltimes, tseries, timeInterval, tint, tsteps, rc)  
 </h2>
     
 
@@ -180,37 +180,52 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-file_metadata~14"></span>
-              type(<a href='../type/filemetadatautils.html'>FileMetadataUtils</a>),
+              <span class="anchor" id="variable-filename~85"></span>
+              character(len=*),
             </td>
-<td>intent(inout)</td>
+<td>intent(in)</td>
               <td></td>            <td>
               
             </td>
             <td>::</td>
-            <td><strong>file_metadata</strong></td>
+            <td><strong>filename</strong></td>
             <td>
                 
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-num_times~3"></span>
+              <span class="anchor" id="variable-itime~8"></span>
               integer,
             </td>
-<td>intent(out)</td>
+<td>intent(in)</td>
               <td></td>            <td>
               
             </td>
             <td>::</td>
-            <td><strong>num_times</strong></td>
+            <td><strong>itime</strong>(2)</td>
             <td>
                 
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-time_series~5"></span>
+              <span class="anchor" id="variable-alltimes"></span>
+              logical,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>alltimes</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tseries"></span>
               type(<a href='https://mathomp4.github.io/esmf/type/esmf_time.html'>ESMF_Time</a>),
             </td>
 <td>intent(inout),</td>
@@ -218,14 +233,29 @@
               allocatable
             </td>
             <td>::</td>
-            <td><strong>time_series</strong>(:)</td>
+            <td><strong>tseries</strong>(:)</td>
             <td>
                 
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-time_interval~8"></span>
+              <span class="anchor" id="variable-timeinterval~5"></span>
+              type(<a href='https://mathomp4.github.io/esmf/type/esmf_timeinterval.html'>ESMF_TimeInterval</a>),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>timeInterval</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tint~7"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -233,44 +263,29 @@
               
             </td>
             <td>::</td>
-            <td><strong>time_interval</strong></td>
+            <td><strong>tint</strong></td>
             <td>
                 
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-yymmdd~2"></span>
+              <span class="anchor" id="variable-tsteps~4"></span>
               integer,
             </td>
-<td>intent(inout),</td>
+<td>intent(out)</td>
               <td></td>            <td>
-              allocatable
+              
             </td>
             <td>::</td>
-            <td><strong>yymmdd</strong>(:)</td>
+            <td><strong>tsteps</strong></td>
             <td>
                 
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-hhmmss~18"></span>
-              integer,
-            </td>
-<td>intent(inout),</td>
-              <td></td>            <td>
-              allocatable
-            </td>
-            <td>::</td>
-            <td><strong>hhmmss</strong>(:)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-rc~2074"></span>
+              <span class="anchor" id="variable-rc~2312"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -298,394 +313,580 @@
 <!-- Generated by graphviz version 14.1.2 (0)
  -->
 <!-- Title: proc~~get_file_times~2~~CallsGraph Pages: 1 -->
-<svg id="procget_file_times2CallsGraph" width="641pt" height="583pt"
- viewBox="0.00 0.00 641.00 583.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="proc~~get_file_times~2~~CallsGraph" class="graph" transform="scale(0.82808 0.82808) rotate(0) translate(4 700.27)">
+<svg id="procget_file_times2CallsGraph" width="641pt" height="352pt"
+ viewBox="0.00 0.00 641.00 352.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~get_file_times~2~~CallsGraph" class="graph" transform="scale(0.495118 0.495118) rotate(0) translate(4 706.27)">
 <title>proc~~get_file_times~2~~CallsGraph</title>
-<polygon fill="white" stroke="none" points="-4,4 -4,-700.27 770.08,-700.27 770.08,4 -4,4"/>
+<polygon fill="white" stroke="none" points="-4,4 -4,-706.27 1290.64,-706.27 1290.64,4 -4,4"/>
 <!-- proc~get_file_times~2 -->
 <g id="proc~~get_file_times~2~~CallsGraph_node1" class="node">
 <title>proc~get_file_times~2</title>
-<polygon fill="none" stroke="black" points="85.02,-402.27 0,-402.27 0,-378 85.02,-378 85.02,-402.27"/>
-<text xml:space="preserve" text-anchor="middle" x="42.51" y="-386.53" font-family="Helvetica,sans-Serif" font-size="10.50">get_file_times</text>
-</g>
-<!-- ESMF_TimeGet -->
-<g id="proc~~get_file_times~2~~CallsGraph_node2" class="node">
-<title>ESMF_TimeGet</title>
-<g id="a_proc~~get_file_times~2~~CallsGraph_node2"><a xlink:href="https://mathomp4.github.io/esmf/proc/esmf_timeget.html" xlink:title="ESMF_TimeGet">
-<polygon fill="#d9534f" stroke="#d9534f" points="526.93,-612.27 436.66,-612.27 436.66,-588 526.93,-588 526.93,-612.27"/>
-<text xml:space="preserve" text-anchor="middle" x="481.8" y="-596.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ESMF_TimeGet</text>
-</a>
-</g>
-</g>
-<!-- proc~get_file_times~2&#45;&gt;ESMF_TimeGet -->
-<g id="proc~~get_file_times~2~~CallsGraph_edge1" class="edge">
-<title>proc~get_file_times~2&#45;&gt;ESMF_TimeGet</title>
-<path fill="none" stroke="#ff0000" d="M44.51,-402.61C47.99,-436.63 62.72,-531.29 121.02,-573.13 211.17,-637.84 348.84,-625.92 425.09,-612.44"/>
-<polygon fill="#ff0000" stroke="#ff0000" points="425.65,-615.9 434.85,-610.64 424.38,-609.01 425.65,-615.9"/>
+<polygon fill="none" stroke="black" points="85.02,-542.27 0,-542.27 0,-518 85.02,-518 85.02,-542.27"/>
+<text xml:space="preserve" text-anchor="middle" x="42.51" y="-526.53" font-family="Helvetica,sans-Serif" font-size="10.50">get_file_times</text>
 </g>
 <!-- ESMF_TimeIntervalGet -->
-<g id="proc~~get_file_times~2~~CallsGraph_node3" class="node">
+<g id="proc~~get_file_times~2~~CallsGraph_node2" class="node">
 <title>ESMF_TimeIntervalGet</title>
-<g id="a_proc~~get_file_times~2~~CallsGraph_node3"><a xlink:href="https://mathomp4.github.io/esmf/interface/esmf_timeintervalget.html" xlink:title="ESMF_TimeIntervalGet">
-<polygon fill="#a7506f" stroke="#a7506f" points="290.41,-318.27 159.64,-318.27 159.64,-294 290.41,-294 290.41,-318.27"/>
-<text xml:space="preserve" text-anchor="middle" x="225.03" y="-302.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ESMF_TimeIntervalGet</text>
+<g id="a_proc~~get_file_times~2~~CallsGraph_node2"><a xlink:href="https://mathomp4.github.io/esmf/interface/esmf_timeintervalget.html" xlink:title="ESMF_TimeIntervalGet">
+<polygon fill="#a7506f" stroke="#a7506f" points="278.41,-702.27 147.64,-702.27 147.64,-678 278.41,-678 278.41,-702.27"/>
+<text xml:space="preserve" text-anchor="middle" x="213.03" y="-686.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ESMF_TimeIntervalGet</text>
 </a>
 </g>
 </g>
 <!-- proc~get_file_times~2&#45;&gt;ESMF_TimeIntervalGet -->
-<g id="proc~~get_file_times~2~~CallsGraph_edge2" class="edge">
+<g id="proc~~get_file_times~2~~CallsGraph_edge1" class="edge">
 <title>proc~get_file_times~2&#45;&gt;ESMF_TimeIntervalGet</title>
-<path fill="none" stroke="#ff0000" d="M55.1,-377.59C69.23,-363.11 94.53,-339.67 121.02,-327.13 129.56,-323.1 138.85,-319.83 148.25,-317.2"/>
-<polygon fill="#ff0000" stroke="#ff0000" points="149,-320.62 157.83,-314.75 147.27,-313.83 149,-320.62"/>
+<path fill="none" stroke="#ff0000" d="M47.18,-542.61C55.64,-569.15 79.06,-631.41 121.02,-664.13 125.88,-667.92 131.27,-671.16 136.93,-673.93"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="135.39,-677.08 145.96,-677.81 138.16,-670.65 135.39,-677.08"/>
+</g>
+<!-- ESMF_TimeIntervalSet -->
+<g id="proc~~get_file_times~2~~CallsGraph_node3" class="node">
+<title>ESMF_TimeIntervalSet</title>
+<g id="a_proc~~get_file_times~2~~CallsGraph_node3"><a xlink:href="https://mathomp4.github.io/esmf/interface/esmf_timeintervalset.html" xlink:title="ESMF_TimeIntervalSet">
+<polygon fill="#a7506f" stroke="#a7506f" points="514.56,-584.27 385.29,-584.27 385.29,-560 514.56,-560 514.56,-584.27"/>
+<text xml:space="preserve" text-anchor="middle" x="449.93" y="-568.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ESMF_TimeIntervalSet</text>
+</a>
+</g>
+</g>
+<!-- proc~get_file_times~2&#45;&gt;ESMF_TimeIntervalSet -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge2" class="edge">
+<title>proc~get_file_times~2&#45;&gt;ESMF_TimeIntervalSet</title>
+<path fill="none" stroke="#ff0000" d="M85.23,-538.41C96.79,-540.5 109.36,-542.59 121.02,-544.13 207.36,-555.59 307.13,-563.33 373.74,-567.72"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="373.24,-571.2 383.44,-568.35 373.69,-564.21 373.24,-571.2"/>
+</g>
+<!-- ESMF_TimeSet -->
+<g id="proc~~get_file_times~2~~CallsGraph_node4" class="node">
+<title>ESMF_TimeSet</title>
+<g id="a_proc~~get_file_times~2~~CallsGraph_node4"><a xlink:href="https://mathomp4.github.io/esmf/interface/esmf_timeset.html" xlink:title="ESMF_TimeSet">
+<polygon fill="#a7506f" stroke="#a7506f" points="494.31,-542.27 405.54,-542.27 405.54,-518 494.31,-518 494.31,-542.27"/>
+<text xml:space="preserve" text-anchor="middle" x="449.93" y="-526.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ESMF_TimeSet</text>
+</a>
+</g>
+</g>
+<!-- proc~get_file_times~2&#45;&gt;ESMF_TimeSet -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge3" class="edge">
+<title>proc~get_file_times~2&#45;&gt;ESMF_TimeSet</title>
+<path fill="none" stroke="#ff0000" d="M85.37,-530.13C159.01,-530.13 311.69,-530.13 393.81,-530.13"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="393.64,-533.64 403.64,-530.14 393.64,-526.64 393.64,-533.64"/>
+</g>
+<!-- proc~create -->
+<g id="proc~~get_file_times~2~~CallsGraph_node5" class="node">
+<title>proc~create</title>
+<g id="a_proc~~get_file_times~2~~CallsGraph_node5"><a xlink:href="../proc/create.html" xlink:title="FileMetadataUtils%create">
+<polygon fill="#d9534f" stroke="#d9534f" points="285.91,-66.27 140.14,-66.27 140.14,-42 285.91,-42 285.91,-66.27"/>
+<text xml:space="preserve" text-anchor="middle" x="213.03" y="-50.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">FileMetadataUtils%create</text>
+</a>
+</g>
+</g>
+<!-- proc~get_file_times~2&#45;&gt;proc~create -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge4" class="edge">
+<title>proc~get_file_times~2&#45;&gt;proc~create</title>
+<path fill="none" stroke="#ff0000" d="M43.92,-517.58C46.33,-451.79 60.65,-147.39 121.02,-80.13 123.74,-77.11 126.78,-74.42 130.06,-72.04"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="131.82,-75.07 138.56,-66.9 128.19,-69.08 131.82,-75.07"/>
 </g>
 <!-- proc~get_dimension -->
-<g id="proc~~get_file_times~2~~CallsGraph_node4" class="node">
+<g id="proc~~get_file_times~2~~CallsGraph_node6" class="node">
 <title>proc~get_dimension</title>
-<g id="a_proc~~get_file_times~2~~CallsGraph_node4"><a xlink:href="../proc/get_dimension.html" xlink:title="FileMetadata%get_dimension">
-<polygon fill="#d94e8f" stroke="#d94e8f" points="308.79,-360.27 141.27,-360.27 141.27,-336 308.79,-336 308.79,-360.27"/>
-<text xml:space="preserve" text-anchor="middle" x="225.03" y="-344.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">FileMetadata%get_dimension</text>
+<g id="a_proc~~get_file_times~2~~CallsGraph_node6"><a xlink:href="../proc/get_dimension.html" xlink:title="FileMetadata%get_dimension">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="795.33,-662.27 627.81,-662.27 627.81,-638 795.33,-638 795.33,-662.27"/>
+<text xml:space="preserve" text-anchor="middle" x="711.57" y="-646.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">FileMetadata%get_dimension</text>
 </a>
 </g>
 </g>
 <!-- proc~get_file_times~2&#45;&gt;proc~get_dimension -->
-<g id="proc~~get_file_times~2~~CallsGraph_edge3" class="edge">
+<g id="proc~~get_file_times~2~~CallsGraph_edge5" class="edge">
 <title>proc~get_file_times~2&#45;&gt;proc~get_dimension</title>
-<path fill="none" stroke="#ff0000" d="M85.22,-378.31C96.78,-375.18 109.35,-371.9 121.02,-369.13 129.73,-367.07 138.89,-365.02 148,-363.07"/>
-<polygon fill="#ff0000" stroke="#ff0000" points="148.51,-366.54 157.57,-361.04 147.06,-359.69 148.51,-366.54"/>
+<path fill="none" stroke="#ff0000" d="M49.23,-542.68C59.84,-564.29 84.85,-607.94 121.02,-626.13 205.05,-668.41 471.92,-662.38 616.06,-655.6"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="616.16,-659.1 625.98,-655.12 615.82,-652.1 616.16,-659.1"/>
 </g>
 <!-- proc~get_time_info -->
-<g id="proc~~get_file_times~2~~CallsGraph_node5" class="node">
+<g id="proc~~get_file_times~2~~CallsGraph_node7" class="node">
 <title>proc~get_time_info</title>
-<g id="a_proc~~get_file_times~2~~CallsGraph_node5"><a xlink:href="../proc/get_time_info.html" xlink:title="FileMetadataUtils%get_time_info">
-<polygon fill="#d9534f" stroke="#d9534f" points="317.04,-402.27 133.02,-402.27 133.02,-378 317.04,-378 317.04,-402.27"/>
-<text xml:space="preserve" text-anchor="middle" x="225.03" y="-386.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">FileMetadataUtils%get_time_info</text>
+<g id="a_proc~~get_file_times~2~~CallsGraph_node7"><a xlink:href="../proc/get_time_info.html" xlink:title="FileMetadataUtils%get_time_info">
+<polygon fill="#d9534f" stroke="#d9534f" points="305.04,-384.27 121.02,-384.27 121.02,-360 305.04,-360 305.04,-384.27"/>
+<text xml:space="preserve" text-anchor="middle" x="213.03" y="-368.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">FileMetadataUtils%get_time_info</text>
 </a>
 </g>
 </g>
 <!-- proc~get_file_times~2&#45;&gt;proc~get_time_info -->
-<g id="proc~~get_file_times~2~~CallsGraph_edge4" class="edge">
-<title>proc~get_file_times~2&#45;&gt;proc~get_time_info</title>
-<path fill="none" stroke="#ff0000" d="M85.38,-390.13C96.42,-390.13 108.82,-390.13 121.56,-390.13"/>
-<polygon fill="#ff0000" stroke="#ff0000" points="121.3,-393.64 131.3,-390.14 121.3,-386.64 121.3,-393.64"/>
-</g>
-<!-- proc~get_var_attr_int32 -->
-<g id="proc~~get_file_times~2~~CallsGraph_node6" class="node">
-<title>proc~get_var_attr_int32</title>
-<g id="a_proc~~get_file_times~2~~CallsGraph_node6"><a xlink:href="../proc/get_var_attr_int32.html" xlink:title="FileMetadataUtils%get_var_attr_int32">
-<polygon fill="#d94e8f" stroke="#d94e8f" points="329.04,-528.27 121.02,-528.27 121.02,-504 329.04,-504 329.04,-528.27"/>
-<text xml:space="preserve" text-anchor="middle" x="225.03" y="-512.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">FileMetadataUtils%get_var_attr_int32</text>
-</a>
-</g>
-</g>
-<!-- proc~get_file_times~2&#45;&gt;proc~get_var_attr_int32 -->
-<g id="proc~~get_file_times~2~~CallsGraph_edge5" class="edge">
-<title>proc~get_file_times~2&#45;&gt;proc~get_var_attr_int32</title>
-<path fill="none" stroke="#ff0000" d="M61.48,-402.68C93.24,-424.85 159.48,-471.08 196.85,-497.16"/>
-<polygon fill="#ff0000" stroke="#ff0000" points="194.69,-499.92 204.89,-502.78 198.7,-494.18 194.69,-499.92"/>
-</g>
-<!-- proc~mapl_abort -->
-<g id="proc~~get_file_times~2~~CallsGraph_node7" class="node">
-<title>proc~mapl_abort</title>
-<g id="a_proc~~get_file_times~2~~CallsGraph_node7"><a xlink:href="../proc/mapl_abort.html" xlink:title="MAPL_abort">
-<polygon fill="#d9534f" stroke="#d9534f" points="261.91,-150.27 188.14,-150.27 188.14,-126 261.91,-126 261.91,-150.27"/>
-<text xml:space="preserve" text-anchor="middle" x="225.03" y="-134.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">MAPL_abort</text>
-</a>
-</g>
-</g>
-<!-- proc~get_file_times~2&#45;&gt;proc~mapl_abort -->
 <g id="proc~~get_file_times~2~~CallsGraph_edge6" class="edge">
-<title>proc~get_file_times~2&#45;&gt;proc~mapl_abort</title>
-<path fill="none" stroke="#ff0000" d="M52.46,-377.64C81.27,-337.42 171.86,-210.97 208.46,-159.87"/>
-<polygon fill="#ff0000" stroke="#ff0000" points="211.16,-162.11 214.14,-151.94 205.47,-158.03 211.16,-162.11"/>
+<title>proc~get_file_times~2&#45;&gt;proc~get_time_info</title>
+<path fill="none" stroke="#ff0000" d="M56.73,-517.74C85.77,-490.51 155.35,-425.28 190.67,-392.16"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="192.86,-394.9 197.76,-385.51 188.07,-389.8 192.86,-394.9"/>
+</g>
+<!-- proc~mapl_return -->
+<g id="proc~~get_file_times~2~~CallsGraph_node8" class="node">
+<title>proc~mapl_return</title>
+<g id="a_proc~~get_file_times~2~~CallsGraph_node8"><a xlink:href="../proc/mapl_return.html" xlink:title="MAPL_Return">
+<polygon fill="#d9534f" stroke="#d9534f" points="978.23,-472.27 897.71,-472.27 897.71,-448 978.23,-448 978.23,-472.27"/>
+<text xml:space="preserve" text-anchor="middle" x="937.97" y="-456.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">MAPL_Return</text>
+</a>
+</g>
+</g>
+<!-- proc~get_file_times~2&#45;&gt;proc~mapl_return -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge7" class="edge">
+<title>proc~get_file_times~2&#45;&gt;proc~mapl_return</title>
+<path fill="none" stroke="#ff0000" d="M64.8,-542.65C79.97,-550.96 101.11,-561.38 121.02,-567.13 215.61,-594.49 242.74,-587.35 341.04,-593.13 558,-605.91 630.49,-642.11 828.33,-552.13 864.94,-535.48 898.91,-502.82 918.8,-481.23"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="921.34,-483.65 925.41,-473.87 916.13,-478.97 921.34,-483.65"/>
 </g>
 <!-- proc~mapl_verify -->
-<g id="proc~~get_file_times~2~~CallsGraph_node8" class="node">
+<g id="proc~~get_file_times~2~~CallsGraph_node9" class="node">
 <title>proc~mapl_verify</title>
-<g id="a_proc~~get_file_times~2~~CallsGraph_node8"><a xlink:href="../proc/mapl_verify.html" xlink:title="MAPL_Verify">
-<polygon fill="#d94e8f" stroke="#d94e8f" points="519.43,-570.27 444.16,-570.27 444.16,-546 519.43,-546 519.43,-570.27"/>
-<text xml:space="preserve" text-anchor="middle" x="481.8" y="-554.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">MAPL_Verify</text>
+<g id="a_proc~~get_file_times~2~~CallsGraph_node9"><a xlink:href="../proc/mapl_verify.html" xlink:title="MAPL_Verify">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="749.21,-106.27 673.94,-106.27 673.94,-82 749.21,-82 749.21,-106.27"/>
+<text xml:space="preserve" text-anchor="middle" x="711.57" y="-90.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">MAPL_Verify</text>
 </a>
 </g>
 </g>
 <!-- proc~get_file_times~2&#45;&gt;proc~mapl_verify -->
-<g id="proc~~get_file_times~2~~CallsGraph_edge7" class="edge">
-<title>proc~get_file_times~2&#45;&gt;proc~mapl_verify</title>
-<path fill="none" stroke="#ff0000" d="M45.77,-402.35C51.89,-431.58 71.77,-505.43 121.02,-537.13 217.03,-598.94 358.98,-583.3 432.59,-569.22"/>
-<polygon fill="#ff0000" stroke="#ff0000" points="433.19,-572.67 442.31,-567.28 431.82,-565.81 433.19,-572.67"/>
-</g>
-<!-- at -->
-<g id="proc~~get_file_times~2~~CallsGraph_node11" class="node">
-<title>at</title>
-<polygon fill="#777777" stroke="#777777" points="508.8,-66.27 454.8,-66.27 454.8,-42 508.8,-42 508.8,-66.27"/>
-<text xml:space="preserve" text-anchor="middle" x="481.8" y="-50.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">at</text>
-</g>
-<!-- proc~get_dimension&#45;&gt;at -->
 <g id="proc~~get_file_times~2~~CallsGraph_edge8" class="edge">
-<title>proc~get_dimension&#45;&gt;at</title>
-<path fill="none" stroke="#48ff00" d="M309.13,-341.03C316.57,-337.64 323.41,-333.11 329.04,-327.13 406.64,-244.8 286.56,-156.62 365.04,-75.14 384.95,-54.47 417.86,-50.16 443.52,-50.48"/>
-<polygon fill="#48ff00" stroke="#48ff00" points="443.08,-53.97 453.21,-50.85 443.35,-46.97 443.08,-53.97"/>
+<title>proc~get_file_times~2&#45;&gt;proc~mapl_verify</title>
+<path fill="none" stroke="#ff0000" d="M47.29,-517.74C66.35,-457.7 158.39,-196.54 341.04,-111.13 446.93,-61.62 589.04,-73.92 662.35,-85.17"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="661.58,-88.59 672.01,-86.71 662.69,-81.68 661.58,-88.59"/>
 </g>
-<!-- find -->
-<g id="proc~~get_file_times~2~~CallsGraph_node12" class="node">
-<title>find</title>
-<polygon fill="#777777" stroke="#777777" points="508.8,-108.27 454.8,-108.27 454.8,-84 508.8,-84 508.8,-108.27"/>
-<text xml:space="preserve" text-anchor="middle" x="481.8" y="-92.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">find</text>
-</g>
-<!-- proc~get_dimension&#45;&gt;find -->
-<g id="proc~~get_file_times~2~~CallsGraph_edge9" class="edge">
-<title>proc~get_dimension&#45;&gt;find</title>
-<path fill="none" stroke="#48ff00" d="M308.96,-340.87C316.43,-337.51 323.32,-333.03 329.04,-327.13 394.94,-259.13 298.41,-184.42 365.04,-117.14 385.02,-96.96 417.42,-92.51 442.88,-92.64"/>
-<polygon fill="#48ff00" stroke="#48ff00" points="442.75,-96.14 452.85,-92.96 442.97,-89.15 442.75,-96.14"/>
-</g>
-<!-- proc~mapl_return -->
-<g id="proc~~get_file_times~2~~CallsGraph_node23" class="node">
-<title>proc~mapl_return</title>
-<g id="a_proc~~get_file_times~2~~CallsGraph_node23"><a xlink:href="../proc/mapl_return.html" xlink:title="MAPL_Return">
-<polygon fill="#d9534f" stroke="#d9534f" points="522.06,-360.27 441.54,-360.27 441.54,-336 522.06,-336 522.06,-360.27"/>
-<text xml:space="preserve" text-anchor="middle" x="481.8" y="-344.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">MAPL_Return</text>
+<!-- proc~unpackdatetime -->
+<g id="proc~~get_file_times~2~~CallsGraph_node10" class="node">
+<title>proc~unpackdatetime</title>
+<g id="a_proc~~get_file_times~2~~CallsGraph_node10"><a xlink:href="../proc/unpackdatetime.html" xlink:title="UnpackDateTime">
+<polygon fill="#d9534f" stroke="#d9534f" points="264.54,-24.27 161.52,-24.27 161.52,0 264.54,0 264.54,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="213.03" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">UnpackDateTime</text>
 </a>
 </g>
+</g>
+<!-- proc~get_file_times~2&#45;&gt;proc~unpackdatetime -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge9" class="edge">
+<title>proc~get_file_times~2&#45;&gt;proc~unpackdatetime</title>
+<path fill="none" stroke="#ff0000" d="M43.64,-517.62C44.59,-447.75 52.76,-106.5 121.02,-33.13 128.81,-24.77 139.21,-19.41 150.19,-16.05"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="150.95,-19.47 159.82,-13.68 149.28,-12.67 150.95,-19.47"/>
 </g>
 <!-- proc~get_dimension&#45;&gt;proc~mapl_return -->
-<g id="proc~~get_file_times~2~~CallsGraph_edge10" class="edge">
+<g id="proc~~get_file_times~2~~CallsGraph_edge12" class="edge">
 <title>proc~get_dimension&#45;&gt;proc~mapl_return</title>
-<path fill="none" stroke="#48ff00" d="M309.1,-348.13C349.02,-348.13 395.57,-348.13 430.13,-348.13"/>
-<polygon fill="#48ff00" stroke="#48ff00" points="429.85,-351.64 439.85,-348.14 429.85,-344.64 429.85,-351.64"/>
+<path fill="none" stroke="#00ffa9" d="M795.54,-639.7C807.17,-635.96 818.49,-630.91 828.33,-624.13 855.25,-605.59 902.66,-523.06 924.86,-482.62"/>
+<polygon fill="#00ffa9" stroke="#00ffa9" points="927.86,-484.43 929.57,-473.97 921.72,-481.08 927.86,-484.43"/>
 </g>
-<!-- proc~get_time_info&#45;&gt;ESMF_TimeGet -->
+<!-- at -->
+<g id="proc~~get_file_times~2~~CallsGraph_node12" class="node">
+<title>at</title>
+<polygon fill="#777777" stroke="#777777" points="1285.76,-625.27 1231.76,-625.27 1231.76,-601 1285.76,-601 1285.76,-625.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1258.76" y="-609.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">at</text>
+</g>
+<!-- proc~get_dimension&#45;&gt;at -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge10" class="edge">
+<title>proc~get_dimension&#45;&gt;at</title>
+<path fill="none" stroke="#00ffa9" d="M795.72,-645.06C855.73,-641.35 938.68,-636.12 1011.6,-631.13 1085.49,-626.09 1171.82,-619.65 1220.11,-616"/>
+<polygon fill="#00ffa9" stroke="#00ffa9" points="1220.31,-619.49 1230.02,-615.25 1219.79,-612.51 1220.31,-619.49"/>
+</g>
+<!-- find -->
+<g id="proc~~get_file_times~2~~CallsGraph_node13" class="node">
+<title>find</title>
+<polygon fill="#777777" stroke="#777777" points="964.97,-622.27 910.97,-622.27 910.97,-598 964.97,-598 964.97,-622.27"/>
+<text xml:space="preserve" text-anchor="middle" x="937.97" y="-606.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">find</text>
+</g>
+<!-- proc~get_dimension&#45;&gt;find -->
 <g id="proc~~get_file_times~2~~CallsGraph_edge11" class="edge">
-<title>proc~get_time_info&#45;&gt;ESMF_TimeGet</title>
-<path fill="none" stroke="#00ff91" d="M241.48,-402.61C263.37,-420.96 303.59,-457.16 329.04,-495.13 351.65,-528.88 333.27,-553.83 365.04,-579.13 381.82,-592.5 404.32,-598.44 425.02,-600.79"/>
-<polygon fill="#00ff91" stroke="#00ff91" points="424.52,-604.26 434.78,-601.62 425.12,-597.28 424.52,-604.26"/>
-</g>
-<!-- proc~get_time_info&#45;&gt;proc~mapl_verify -->
-<g id="proc~~get_file_times~2~~CallsGraph_edge22" class="edge">
-<title>proc~get_time_info&#45;&gt;proc~mapl_verify</title>
-<path fill="none" stroke="#00ff91" d="M238.68,-402.48C258.39,-421.84 297.45,-460.69 329.04,-495.13 345.66,-513.25 343.71,-524.9 365.04,-537.13 385.31,-548.77 410.59,-554.19 432.35,-556.64"/>
-<polygon fill="#00ff91" stroke="#00ff91" points="431.91,-560.12 442.19,-557.55 432.55,-553.14 431.91,-560.12"/>
-</g>
-<!-- ESMF_TimeIntervalSet -->
-<g id="proc~~get_file_times~2~~CallsGraph_node9" class="node">
-<title>ESMF_TimeIntervalSet</title>
-<g id="a_proc~~get_file_times~2~~CallsGraph_node9"><a xlink:href="https://mathomp4.github.io/esmf/interface/esmf_timeintervalset.html" xlink:title="ESMF_TimeIntervalSet">
-<polygon fill="#a7506f" stroke="#a7506f" points="546.43,-318.27 417.16,-318.27 417.16,-294 546.43,-294 546.43,-318.27"/>
-<text xml:space="preserve" text-anchor="middle" x="481.8" y="-302.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ESMF_TimeIntervalSet</text>
-</a>
-</g>
+<title>proc~get_dimension&#45;&gt;find</title>
+<path fill="none" stroke="#00ffa9" d="M783.26,-637.53C821.82,-630.66 867.99,-622.43 899.6,-616.8"/>
+<polygon fill="#00ffa9" stroke="#00ffa9" points="899.82,-620.31 909.05,-615.11 898.59,-613.42 899.82,-620.31"/>
 </g>
 <!-- proc~get_time_info&#45;&gt;ESMF_TimeIntervalSet -->
-<g id="proc~~get_file_times~2~~CallsGraph_edge12" class="edge">
+<g id="proc~~get_file_times~2~~CallsGraph_edge14" class="edge">
 <title>proc~get_time_info&#45;&gt;ESMF_TimeIntervalSet</title>
-<path fill="none" stroke="#00ff91" d="M311.22,-377.55C317.44,-375.2 323.45,-372.42 329.04,-369.13 350.23,-356.67 343.71,-339.37 365.04,-327.13 377.34,-320.08 391.49,-315.3 405.57,-312.09"/>
-<polygon fill="#00ff91" stroke="#00ff91" points="406.21,-315.53 415.33,-310.14 404.84,-308.67 406.21,-315.53"/>
+<path fill="none" stroke="#00a9ff" d="M218.92,-384.6C232.63,-417.73 274.76,-508.37 341.04,-551.13 350.88,-557.48 362.21,-562 373.74,-565.19"/>
+<polygon fill="#00a9ff" stroke="#00a9ff" points="372.8,-568.56 383.34,-567.5 374.44,-561.76 372.8,-568.56"/>
 </g>
-<!-- ESMF_TimeSet -->
-<g id="proc~~get_file_times~2~~CallsGraph_node10" class="node">
-<title>ESMF_TimeSet</title>
-<g id="a_proc~~get_file_times~2~~CallsGraph_node10"><a xlink:href="https://mathomp4.github.io/esmf/interface/esmf_timeset.html" xlink:title="ESMF_TimeSet">
-<polygon fill="#a7506f" stroke="#a7506f" points="526.18,-276.27 437.41,-276.27 437.41,-252 526.18,-252 526.18,-276.27"/>
-<text xml:space="preserve" text-anchor="middle" x="481.8" y="-260.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ESMF_TimeSet</text>
+<!-- proc~get_time_info&#45;&gt;ESMF_TimeSet -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge15" class="edge">
+<title>proc~get_time_info&#45;&gt;ESMF_TimeSet</title>
+<path fill="none" stroke="#00a9ff" d="M221.47,-384.41C238.72,-411.72 284.36,-477.6 341.04,-509.13 357.04,-518.04 376.21,-523.22 393.92,-526.21"/>
+<polygon fill="#00a9ff" stroke="#00a9ff" points="393.4,-529.68 403.8,-527.67 394.42,-522.75 393.4,-529.68"/>
+</g>
+<!-- proc~get_time_info&#45;&gt;proc~mapl_return -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge23" class="edge">
+<title>proc~get_time_info&#45;&gt;proc~mapl_return</title>
+<path fill="none" stroke="#00a9ff" d="M237.22,-384.67C262.18,-397.64 303.37,-417.59 341.04,-429.13 434.98,-457.92 476.96,-412.79 558.81,-467.13 583.46,-483.5 568.84,-508.96 594.81,-523.13 685.9,-572.87 728.11,-550.09 828.33,-523.13 859.77,-514.68 891.5,-494.65 912.48,-479.42"/>
+<polygon fill="#00a9ff" stroke="#00a9ff" points="914.47,-482.31 920.38,-473.52 910.28,-476.7 914.47,-482.31"/>
+</g>
+<!-- proc~get_time_info&#45;&gt;proc~mapl_verify -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge24" class="edge">
+<title>proc~get_time_info&#45;&gt;proc~mapl_verify</title>
+<path fill="none" stroke="#00a9ff" d="M217.34,-359.55C228,-321.7 265.25,-208.29 341.04,-156.13 367.18,-138.15 568.13,-111.56 662.24,-99.94"/>
+<polygon fill="#00a9ff" stroke="#00a9ff" points="662.43,-103.44 671.93,-98.75 661.58,-96.49 662.43,-103.44"/>
+</g>
+<!-- ESMF_TimeGet -->
+<g id="proc~~get_file_times~2~~CallsGraph_node11" class="node">
+<title>ESMF_TimeGet</title>
+<g id="a_proc~~get_file_times~2~~CallsGraph_node11"><a xlink:href="https://mathomp4.github.io/esmf/proc/esmf_timeget.html" xlink:title="ESMF_TimeGet">
+<polygon fill="#d9534f" stroke="#d9534f" points="495.06,-500.27 404.79,-500.27 404.79,-476 495.06,-476 495.06,-500.27"/>
+<text xml:space="preserve" text-anchor="middle" x="449.93" y="-484.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ESMF_TimeGet</text>
 </a>
 </g>
 </g>
-<!-- proc~get_time_info&#45;&gt;ESMF_TimeSet -->
+<!-- proc~get_time_info&#45;&gt;ESMF_TimeGet -->
 <g id="proc~~get_file_times~2~~CallsGraph_edge13" class="edge">
-<title>proc~get_time_info&#45;&gt;ESMF_TimeSet</title>
-<path fill="none" stroke="#00ff91" d="M316.18,-377.51C320.75,-375.13 325.08,-372.36 329.04,-369.13 360.53,-343.48 333.27,-310.44 365.04,-285.13 382.02,-271.6 404.87,-265.69 425.77,-263.4"/>
-<polygon fill="#00ff91" stroke="#00ff91" points="425.94,-266.9 435.63,-262.6 425.38,-259.92 425.94,-266.9"/>
+<title>proc~get_time_info&#45;&gt;ESMF_TimeGet</title>
+<path fill="none" stroke="#00a9ff" d="M227.78,-384.61C249.96,-404.07 295.77,-441.56 341.04,-462.13 357.37,-469.56 376.09,-475.02 393.31,-478.96"/>
+<polygon fill="#00a9ff" stroke="#00a9ff" points="392.37,-482.34 402.88,-481.03 393.84,-475.5 392.37,-482.34"/>
 </g>
 <!-- interface~mapl_assert -->
-<g id="proc~~get_file_times~2~~CallsGraph_node13" class="node">
+<g id="proc~~get_file_times~2~~CallsGraph_node14" class="node">
 <title>interface~mapl_assert</title>
-<g id="a_proc~~get_file_times~2~~CallsGraph_node13"><a xlink:href="../interface/mapl_assert.html" xlink:title="MAPL_Assert">
-<polygon fill="#a7506f" stroke="#a7506f" points="520.93,-486.27 442.66,-486.27 442.66,-462 520.93,-462 520.93,-486.27"/>
-<text xml:space="preserve" text-anchor="middle" x="481.8" y="-470.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">MAPL_Assert</text>
+<g id="a_proc~~get_file_times~2~~CallsGraph_node14"><a xlink:href="../interface/mapl_assert.html" xlink:title="MAPL_Assert">
+<polygon fill="#a7506f" stroke="#a7506f" points="977.1,-225.27 898.83,-225.27 898.83,-201 977.1,-201 977.1,-225.27"/>
+<text xml:space="preserve" text-anchor="middle" x="937.97" y="-209.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">MAPL_Assert</text>
 </a>
 </g>
 </g>
 <!-- proc~get_time_info&#45;&gt;interface~mapl_assert -->
-<g id="proc~~get_file_times~2~~CallsGraph_edge14" class="edge">
+<g id="proc~~get_file_times~2~~CallsGraph_edge16" class="edge">
 <title>proc~get_time_info&#45;&gt;interface~mapl_assert</title>
-<path fill="none" stroke="#00ff91" d="M248.95,-402.65C275.96,-416.89 322.55,-439.87 365.04,-453.13 386.26,-459.76 410.36,-464.55 431.06,-467.86"/>
-<polygon fill="#00ff91" stroke="#00ff91" points="430.26,-471.28 440.67,-469.33 431.31,-464.36 430.26,-471.28"/>
+<path fill="none" stroke="#00a9ff" d="M218.47,-359.54C231.31,-325.18 272.01,-229.57 341.04,-187.13 387.28,-158.71 778.61,-131.37 828.33,-153.13 849.94,-162.6 844.26,-179.74 864.33,-192.13 871.39,-196.5 879.4,-199.99 887.45,-202.77"/>
+<polygon fill="#00a9ff" stroke="#00a9ff" points="886.35,-206.09 896.93,-205.69 888.41,-199.4 886.35,-206.09"/>
 </g>
-<!-- proc~get_attribute -->
+<!-- proc~get_attribute~2 -->
 <g id="proc~~get_file_times~2~~CallsGraph_node15" class="node">
-<title>proc~get_attribute</title>
-<g id="a_proc~~get_file_times~2~~CallsGraph_node15"><a xlink:href="../proc/get_attribute.html" xlink:title="Variable%get_attribute">
-<polygon fill="#d94e8f" stroke="#d94e8f" points="548.31,-234.27 415.29,-234.27 415.29,-210 548.31,-210 548.31,-234.27"/>
-<text xml:space="preserve" text-anchor="middle" x="481.8" y="-218.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Variable%get_attribute</text>
+<title>proc~get_attribute~2</title>
+<g id="a_proc~~get_file_times~2~~CallsGraph_node15"><a xlink:href="../proc/get_attribute~2.html" xlink:title="Variable%get_attribute">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="778.08,-266.27 645.06,-266.27 645.06,-242 778.08,-242 778.08,-266.27"/>
+<text xml:space="preserve" text-anchor="middle" x="711.57" y="-250.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Variable%get_attribute</text>
 </a>
 </g>
 </g>
-<!-- proc~get_time_info&#45;&gt;proc~get_attribute -->
-<g id="proc~~get_file_times~2~~CallsGraph_edge15" class="edge">
-<title>proc~get_time_info&#45;&gt;proc~get_attribute</title>
-<path fill="none" stroke="#00ff91" d="M317.16,-377.82C321.42,-375.36 325.42,-372.48 329.04,-369.13 371.78,-329.57 321.87,-282.23 365.04,-243.13 375.9,-233.3 389.76,-227.33 404.08,-223.83"/>
-<polygon fill="#00ff91" stroke="#00ff91" points="404.49,-227.31 413.61,-221.91 403.11,-220.45 404.49,-227.31"/>
+<!-- proc~get_time_info&#45;&gt;proc~get_attribute~2 -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge17" class="edge">
+<title>proc~get_time_info&#45;&gt;proc~get_attribute~2</title>
+<path fill="none" stroke="#00a9ff" d="M224.76,-359.84C244.93,-337.71 291,-291.78 341.04,-273.13 436.94,-237.39 556.6,-238.78 633.3,-244.93"/>
+<polygon fill="#00a9ff" stroke="#00a9ff" points="633,-248.41 643.26,-245.78 633.59,-241.44 633,-248.41"/>
 </g>
 <!-- proc~get_coordinate_data -->
-<g id="proc~~get_file_times~2~~CallsGraph_node17" class="node">
+<g id="proc~~get_file_times~2~~CallsGraph_node16" class="node">
 <title>proc~get_coordinate_data</title>
-<g id="a_proc~~get_file_times~2~~CallsGraph_node17"><a xlink:href="../proc/get_coordinate_data.html" xlink:title="CoordinateVariable%get_coordinate_data">
-<polygon fill="#d94e8f" stroke="#d94e8f" points="598.56,-192.27 365.04,-192.27 365.04,-168 598.56,-168 598.56,-192.27"/>
-<text xml:space="preserve" text-anchor="middle" x="481.8" y="-176.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">CoordinateVariable%get_coordinate_data</text>
+<g id="a_proc~~get_file_times~2~~CallsGraph_node16"><a xlink:href="../proc/get_coordinate_data.html" xlink:title="CoordinateVariable%get_coordinate_data">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="828.33,-514.27 594.81,-514.27 594.81,-490 828.33,-490 828.33,-514.27"/>
+<text xml:space="preserve" text-anchor="middle" x="711.57" y="-498.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">CoordinateVariable%get_coordinate_data</text>
 </a>
 </g>
 </g>
 <!-- proc~get_time_info&#45;&gt;proc~get_coordinate_data -->
-<g id="proc~~get_file_times~2~~CallsGraph_edge16" class="edge">
+<g id="proc~~get_file_times~2~~CallsGraph_edge18" class="edge">
 <title>proc~get_time_info&#45;&gt;proc~get_coordinate_data</title>
-<path fill="none" stroke="#00ff91" d="M317.44,-378.11C321.63,-375.57 325.54,-372.6 329.04,-369.13 383.3,-315.41 310.2,-254.27 365.04,-201.13 365.66,-200.54 366.29,-199.95 366.93,-199.38"/>
-<polygon fill="#00ff91" stroke="#00ff91" points="368.71,-202.42 374.59,-193.61 364.5,-196.83 368.71,-202.42"/>
+<path fill="none" stroke="#00a9ff" d="M279.92,-384.77C299.57,-388.49 321.17,-392.52 341.04,-396.13 437.71,-413.7 474.79,-383.2 558.81,-434.13 581.31,-447.77 572.35,-467.42 594.81,-481.13 596.97,-482.45 599.19,-483.69 601.46,-484.86"/>
+<polygon fill="#00a9ff" stroke="#00a9ff" points="599.79,-487.95 610.35,-488.89 602.69,-481.57 599.79,-487.95"/>
 </g>
 <!-- proc~get_coordinate_info -->
-<g id="proc~~get_file_times~2~~CallsGraph_node18" class="node">
+<g id="proc~~get_file_times~2~~CallsGraph_node17" class="node">
 <title>proc~get_coordinate_info</title>
-<g id="a_proc~~get_file_times~2~~CallsGraph_node18"><a xlink:href="../proc/get_coordinate_info.html" xlink:title="FileMetadataUtils%get_coordinate_info">
-<polygon fill="#d9534f" stroke="#d9534f" points="590.68,-150.27 372.91,-150.27 372.91,-126 590.68,-126 590.68,-150.27"/>
-<text xml:space="preserve" text-anchor="middle" x="481.8" y="-134.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">FileMetadataUtils%get_coordinate_info</text>
+<g id="a_proc~~get_file_times~2~~CallsGraph_node17"><a xlink:href="../proc/get_coordinate_info.html" xlink:title="FileMetadataUtils%get_coordinate_info">
+<polygon fill="#d9534f" stroke="#d9534f" points="558.81,-306.27 341.04,-306.27 341.04,-282 558.81,-282 558.81,-306.27"/>
+<text xml:space="preserve" text-anchor="middle" x="449.93" y="-290.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">FileMetadataUtils%get_coordinate_info</text>
 </a>
 </g>
 </g>
 <!-- proc~get_time_info&#45;&gt;proc~get_coordinate_info -->
-<g id="proc~~get_file_times~2~~CallsGraph_edge17" class="edge">
+<g id="proc~~get_file_times~2~~CallsGraph_edge19" class="edge">
 <title>proc~get_time_info&#45;&gt;proc~get_coordinate_info</title>
-<path fill="none" stroke="#00ff91" d="M317.15,-378.57C321.47,-375.92 325.48,-372.8 329.04,-369.13 394.94,-301.13 298.41,-226.42 365.04,-159.13 365.53,-158.64 366.04,-158.15 366.54,-157.67"/>
-<polygon fill="#00ff91" stroke="#00ff91" points="368.51,-160.57 374.2,-151.63 364.18,-155.08 368.51,-160.57"/>
+<path fill="none" stroke="#00a9ff" d="M241.33,-359.54C266.75,-348.16 305.9,-331.49 341.04,-320.13 353.02,-316.26 365.92,-312.67 378.48,-309.48"/>
+<polygon fill="#00a9ff" stroke="#00a9ff" points="379.07,-312.94 387.93,-307.13 377.38,-306.14 379.07,-312.94"/>
 </g>
 <!-- proc~get_coordinate_variable -->
-<g id="proc~~get_file_times~2~~CallsGraph_node19" class="node">
+<g id="proc~~get_file_times~2~~CallsGraph_node18" class="node">
 <title>proc~get_coordinate_variable</title>
-<g id="a_proc~~get_file_times~2~~CallsGraph_node19"><a xlink:href="../proc/get_coordinate_variable.html" xlink:title="FileMetadata%get_coordinate_variable">
-<polygon fill="#d94e8f" stroke="#d94e8f" points="591.06,-444.27 372.54,-444.27 372.54,-420 591.06,-420 591.06,-444.27"/>
-<text xml:space="preserve" text-anchor="middle" x="481.8" y="-428.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">FileMetadata%get_coordinate_variable</text>
+<g id="a_proc~~get_file_times~2~~CallsGraph_node18"><a xlink:href="../proc/get_coordinate_variable.html" xlink:title="FileMetadata%get_coordinate_variable">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="820.83,-186.27 602.31,-186.27 602.31,-162 820.83,-162 820.83,-186.27"/>
+<text xml:space="preserve" text-anchor="middle" x="711.57" y="-170.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">FileMetadata%get_coordinate_variable</text>
 </a>
 </g>
 </g>
 <!-- proc~get_time_info&#45;&gt;proc~get_coordinate_variable -->
-<g id="proc~~get_file_times~2~~CallsGraph_edge18" class="edge">
+<g id="proc~~get_file_times~2~~CallsGraph_edge20" class="edge">
 <title>proc~get_time_info&#45;&gt;proc~get_coordinate_variable</title>
-<path fill="none" stroke="#00ff91" d="M302.47,-402.74C331.06,-407.45 363.75,-412.84 393.27,-417.71"/>
-<polygon fill="#00ff91" stroke="#00ff91" points="392.49,-421.12 402.92,-419.3 393.62,-414.22 392.49,-421.12"/>
+<path fill="none" stroke="#00a9ff" d="M221.72,-359.54C239.16,-332.19 284.61,-267.41 341.04,-237.13 383.36,-214.43 499.71,-196.97 590.67,-186.25"/>
+<polygon fill="#00a9ff" stroke="#00a9ff" points="590.87,-189.74 600.4,-185.11 590.07,-182.79 590.87,-189.74"/>
 </g>
 <!-- proc~get_file_name -->
 <g id="proc~~get_file_times~2~~CallsGraph_node20" class="node">
 <title>proc~get_file_name</title>
 <g id="a_proc~~get_file_times~2~~CallsGraph_node20"><a xlink:href="../proc/get_file_name.html" xlink:title="FileMetadataUtils%get_file_name">
-<polygon fill="#d94e8f" stroke="#d94e8f" points="575.31,-528.27 388.29,-528.27 388.29,-504 575.31,-504 575.31,-528.27"/>
-<text xml:space="preserve" text-anchor="middle" x="481.8" y="-512.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">FileMetadataUtils%get_file_name</text>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="805.08,-472.27 618.06,-472.27 618.06,-448 805.08,-448 805.08,-472.27"/>
+<text xml:space="preserve" text-anchor="middle" x="711.57" y="-456.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">FileMetadataUtils%get_file_name</text>
 </a>
 </g>
 </g>
 <!-- proc~get_time_info&#45;&gt;proc~get_file_name -->
-<g id="proc~~get_file_times~2~~CallsGraph_edge19" class="edge">
+<g id="proc~~get_file_times~2~~CallsGraph_edge21" class="edge">
 <title>proc~get_time_info&#45;&gt;proc~get_file_name</title>
-<path fill="none" stroke="#00ff91" d="M238.13,-402.52C260.79,-424.91 312.13,-471.94 365.04,-495.13 369.13,-496.93 373.37,-498.57 377.7,-500.07"/>
-<polygon fill="#00ff91" stroke="#00ff91" points="376.58,-503.39 387.17,-503.06 378.69,-496.71 376.58,-503.39"/>
+<path fill="none" stroke="#00a9ff" d="M305.49,-370.53C392.45,-370.42 516.12,-374.36 558.81,-396.13 581.01,-407.46 573.26,-426.61 594.81,-439.13 598.72,-441.41 602.82,-443.45 607.05,-445.27"/>
+<polygon fill="#00a9ff" stroke="#00a9ff" points="605.78,-448.53 616.37,-448.84 608.29,-442 605.78,-448.53"/>
 </g>
 <!-- proc~get_value -->
 <g id="proc~~get_file_times~2~~CallsGraph_node21" class="node">
 <title>proc~get_value</title>
 <g id="a_proc~~get_file_times~2~~CallsGraph_node21"><a xlink:href="../proc/get_value.html" xlink:title="UnlimitedEntity%get_value">
-<polygon fill="#d94e8f" stroke="#d94e8f" points="558.81,-402.27 404.79,-402.27 404.79,-378 558.81,-378 558.81,-402.27"/>
-<text xml:space="preserve" text-anchor="middle" x="481.8" y="-386.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">UnlimitedEntity%get_value</text>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="788.58,-430.27 634.56,-430.27 634.56,-406 788.58,-406 788.58,-430.27"/>
+<text xml:space="preserve" text-anchor="middle" x="711.57" y="-414.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">UnlimitedEntity%get_value</text>
 </a>
 </g>
 </g>
 <!-- proc~get_time_info&#45;&gt;proc~get_value -->
-<g id="proc~~get_file_times~2~~CallsGraph_edge20" class="edge">
+<g id="proc~~get_file_times~2~~CallsGraph_edge22" class="edge">
 <title>proc~get_time_info&#45;&gt;proc~get_value</title>
-<path fill="none" stroke="#00ff91" d="M317.29,-390.13C341.94,-390.13 368.56,-390.13 393.02,-390.13"/>
-<polygon fill="#00ff91" stroke="#00ff91" points="392.94,-393.64 402.94,-390.14 392.94,-386.64 392.94,-393.64"/>
+<path fill="none" stroke="#00a9ff" d="M257.02,-359.56C324.17,-342.26 456.8,-317.58 558.81,-358.13 579.26,-366.27 575.38,-381.8 594.81,-392.13 603.69,-396.86 613.4,-400.73 623.29,-403.89"/>
+<polygon fill="#00a9ff" stroke="#00a9ff" points="622.03,-407.17 632.61,-406.63 624.01,-400.46 622.03,-407.17"/>
 </g>
-<!-- proc~get_time_info&#45;&gt;proc~mapl_return -->
-<g id="proc~~get_file_times~2~~CallsGraph_edge21" class="edge">
-<title>proc~get_time_info&#45;&gt;proc~mapl_return</title>
-<path fill="none" stroke="#00ff91" d="M302.47,-377.53C343.73,-370.73 393.54,-362.52 430.01,-356.51"/>
-<polygon fill="#00ff91" stroke="#00ff91" points="430.57,-359.96 439.87,-354.88 429.43,-353.06 430.57,-359.96"/>
-</g>
-<!-- proc~get_var_attr_int32&#45;&gt;proc~mapl_verify -->
-<g id="proc~~get_file_times~2~~CallsGraph_edge28" class="edge">
-<title>proc~get_var_attr_int32&#45;&gt;proc~mapl_verify</title>
-<path fill="none" stroke="#0091ff" d="M302.47,-528.74C344.84,-535.72 396.22,-544.19 432.92,-550.24"/>
-<polygon fill="#0091ff" stroke="#0091ff" points="431.89,-553.62 442.32,-551.79 433.03,-546.71 431.89,-553.62"/>
-</g>
-<!-- proc~get_var_attr_int32&#45;&gt;interface~mapl_assert -->
-<g id="proc~~get_file_times~2~~CallsGraph_edge23" class="edge">
-<title>proc~get_var_attr_int32&#45;&gt;interface~mapl_assert</title>
-<path fill="none" stroke="#0091ff" d="M302.47,-503.53C344.13,-496.67 394.5,-488.36 431.06,-482.33"/>
-<polygon fill="#0091ff" stroke="#0091ff" points="431.63,-485.79 440.93,-480.71 430.49,-478.88 431.63,-485.79"/>
-</g>
-<!-- proc~get_attribute_int32 -->
-<g id="proc~~get_file_times~2~~CallsGraph_node16" class="node">
-<title>proc~get_attribute_int32</title>
-<g id="a_proc~~get_file_times~2~~CallsGraph_node16"><a xlink:href="../proc/get_attribute_int32.html" xlink:title="Variable%get_attribute_int32">
-<polygon fill="#d94e8f" stroke="#d94e8f" points="564.43,-696.27 399.16,-696.27 399.16,-672 564.43,-672 564.43,-696.27"/>
-<text xml:space="preserve" text-anchor="middle" x="481.8" y="-680.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Variable%get_attribute_int32</text>
+<!-- proc~get_error_message -->
+<g id="proc~~get_file_times~2~~CallsGraph_node19" class="node">
+<title>proc~get_error_message</title>
+<g id="a_proc~~get_file_times~2~~CallsGraph_node19"><a xlink:href="../proc/get_error_message.html" xlink:title="get_error_message">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="1178,-509.27 1064.48,-509.27 1064.48,-485 1178,-485 1178,-509.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1121.24" y="-493.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">get_error_message</text>
 </a>
 </g>
 </g>
-<!-- proc~get_var_attr_int32&#45;&gt;proc~get_attribute_int32 -->
-<g id="proc~~get_file_times~2~~CallsGraph_edge24" class="edge">
-<title>proc~get_var_attr_int32&#45;&gt;proc~get_attribute_int32</title>
-<path fill="none" stroke="#0091ff" d="M233.65,-528.49C252.17,-557.35 302.65,-629.34 365.04,-663.13 372.2,-667.01 379.94,-670.19 387.9,-672.8"/>
-<polygon fill="#0091ff" stroke="#0091ff" points="386.83,-676.13 397.42,-675.58 388.8,-669.41 386.83,-676.13"/>
-</g>
-<!-- proc~get_var_attr_int32&#45;&gt;proc~get_file_name -->
+<!-- proc~mapl_return&#45;&gt;proc~get_error_message -->
 <g id="proc~~get_file_times~2~~CallsGraph_edge25" class="edge">
-<title>proc~get_var_attr_int32&#45;&gt;proc~get_file_name</title>
-<path fill="none" stroke="#0091ff" d="M329.29,-516.13C344.94,-516.13 361.09,-516.13 376.76,-516.13"/>
-<polygon fill="#0091ff" stroke="#0091ff" points="376.55,-519.64 386.55,-516.14 376.55,-512.64 376.55,-519.64"/>
-</g>
-<!-- proc~get_variable -->
-<g id="proc~~get_file_times~2~~CallsGraph_node22" class="node">
-<title>proc~get_variable</title>
-<g id="a_proc~~get_file_times~2~~CallsGraph_node22"><a xlink:href="../proc/get_variable.html" xlink:title="FileMetadata%get_variable">
-<polygon fill="#d94e8f" stroke="#d94e8f" points="559.56,-654.27 404.04,-654.27 404.04,-630 559.56,-630 559.56,-654.27"/>
-<text xml:space="preserve" text-anchor="middle" x="481.8" y="-638.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">FileMetadata%get_variable</text>
-</a>
-</g>
-</g>
-<!-- proc~get_var_attr_int32&#45;&gt;proc~get_variable -->
-<g id="proc~~get_file_times~2~~CallsGraph_edge26" class="edge">
-<title>proc~get_var_attr_int32&#45;&gt;proc~get_variable</title>
-<path fill="none" stroke="#0091ff" d="M238.13,-528.52C260.79,-550.91 312.13,-597.94 365.04,-621.13 373.71,-624.94 383.04,-628.05 392.5,-630.6"/>
-<polygon fill="#0091ff" stroke="#0091ff" points="391.62,-633.99 402.17,-632.98 393.29,-627.19 391.62,-633.99"/>
-</g>
-<!-- proc~get_var_attr_int32&#45;&gt;proc~mapl_return -->
-<g id="proc~~get_file_times~2~~CallsGraph_edge27" class="edge">
-<title>proc~get_var_attr_int32&#45;&gt;proc~mapl_return</title>
-<path fill="none" stroke="#0091ff" d="M238.68,-503.79C258.39,-484.43 297.45,-445.58 329.04,-411.13 345.66,-393.02 343.71,-381.37 365.04,-369.13 384.55,-357.94 408.69,-352.5 429.87,-349.92"/>
-<polygon fill="#0091ff" stroke="#0091ff" points="430.18,-353.41 439.78,-348.92 429.48,-346.44 430.18,-353.41"/>
-</g>
-<!-- mpi_abort -->
-<g id="proc~~get_file_times~2~~CallsGraph_node14" class="node">
-<title>mpi_abort</title>
-<polygon fill="#777777" stroke="#777777" points="514.56,-24.27 449.04,-24.27 449.04,0 514.56,0 514.56,-24.27"/>
-<text xml:space="preserve" text-anchor="middle" x="481.8" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">mpi_abort</text>
-</g>
-<!-- proc~mapl_abort&#45;&gt;mpi_abort -->
-<g id="proc~~get_file_times~2~~CallsGraph_edge29" class="edge">
-<title>proc~mapl_abort&#45;&gt;mpi_abort</title>
-<path fill="none" stroke="#4800ff" d="M238.13,-125.75C260.79,-103.36 312.13,-56.33 365.04,-33.13 387.82,-23.15 415.12,-17.91 437.49,-15.16"/>
-<polygon fill="#4800ff" stroke="#4800ff" points="437.62,-18.67 447.18,-14.11 436.86,-11.71 437.62,-18.67"/>
+<title>proc~mapl_return&#45;&gt;proc~get_error_message</title>
+<path fill="none" stroke="#0000ff" d="M978.3,-468.16C1000.16,-472.63 1027.95,-478.3 1053.14,-483.44"/>
+<polygon fill="#0000ff" stroke="#0000ff" points="1052.15,-486.81 1062.64,-485.38 1053.55,-479.95 1052.15,-486.81"/>
 </g>
 <!-- proc~mapl_throw_exception -->
-<g id="proc~~get_file_times~2~~CallsGraph_node24" class="node">
+<g id="proc~~get_file_times~2~~CallsGraph_node22" class="node">
 <title>proc~mapl_throw_exception</title>
-<g id="a_proc~~get_file_times~2~~CallsGraph_node24"><a xlink:href="../proc/mapl_throw_exception.html" xlink:title="MAPL_throw_exception">
-<polygon fill="#d9534f" stroke="#d9534f" points="766.08,-570.27 634.56,-570.27 634.56,-546 766.08,-546 766.08,-570.27"/>
-<text xml:space="preserve" text-anchor="middle" x="700.32" y="-554.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">MAPL_throw_exception</text>
+<g id="a_proc~~get_file_times~2~~CallsGraph_node22"><a xlink:href="../proc/mapl_throw_exception.html" xlink:title="MAPL_throw_exception">
+<polygon fill="#d9534f" stroke="#d9534f" points="1187,-153.27 1055.48,-153.27 1055.48,-129 1187,-129 1187,-153.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1121.24" y="-137.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">MAPL_throw_exception</text>
 </a>
 </g>
 </g>
+<!-- proc~mapl_return&#45;&gt;proc~mapl_throw_exception -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge26" class="edge">
+<title>proc~mapl_return&#45;&gt;proc~mapl_throw_exception</title>
+<path fill="none" stroke="#0000ff" d="M944.08,-447.71C956.21,-418.14 987.51,-341.19 1011.6,-276.13 1028.58,-230.27 1014.25,-207.91 1047.6,-172.13 1052.45,-166.94 1058.31,-162.57 1064.58,-158.92"/>
+<polygon fill="#0000ff" stroke="#0000ff" points="1066.03,-162.11 1073.33,-154.43 1062.83,-155.88 1066.03,-162.11"/>
+</g>
 <!-- proc~mapl_verify&#45;&gt;proc~mapl_throw_exception -->
-<g id="proc~~get_file_times~2~~CallsGraph_edge30" class="edge">
+<g id="proc~~get_file_times~2~~CallsGraph_edge27" class="edge">
 <title>proc~mapl_verify&#45;&gt;proc~mapl_throw_exception</title>
-<path fill="none" stroke="#ff00da" d="M519.53,-558.13C547.84,-558.13 587.95,-558.13 623.11,-558.13"/>
-<polygon fill="#ff00da" stroke="#ff00da" points="622.82,-561.64 632.82,-558.14 622.82,-554.64 622.82,-561.64"/>
+<path fill="none" stroke="#aa00ff" d="M749.47,-98.39C815.75,-106.03 956.22,-122.23 1043.97,-132.34"/>
+<polygon fill="#aa00ff" stroke="#aa00ff" points="1043.35,-135.79 1053.69,-133.46 1044.15,-128.84 1043.35,-135.79"/>
+</g>
+<!-- proc~mapl_assert_condition -->
+<g id="proc~~get_file_times~2~~CallsGraph_node28" class="node">
+<title>proc~mapl_assert_condition</title>
+<g id="a_proc~~get_file_times~2~~CallsGraph_node28"><a xlink:href="../proc/mapl_assert_condition.html" xlink:title="MAPL_Assert_condition">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="1187.75,-205.27 1054.73,-205.27 1054.73,-181 1187.75,-181 1187.75,-205.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1121.24" y="-189.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">MAPL_Assert_condition</text>
+</a>
+</g>
+</g>
+<!-- interface~mapl_assert&#45;&gt;proc~mapl_assert_condition -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge28" class="edge">
+<title>interface~mapl_assert&#45;&gt;proc~mapl_assert_condition</title>
+<path fill="none" stroke="#7fff00" stroke-dasharray="5,2" d="M977.41,-208.89C996.52,-206.78 1020.34,-204.16 1043,-201.66"/>
+<polygon fill="#7fff00" stroke="#7fff00" points="1043.31,-205.14 1052.86,-200.57 1042.54,-198.19 1043.31,-205.14"/>
+</g>
+<!-- proc~mapl_assert_return_code -->
+<g id="proc~~get_file_times~2~~CallsGraph_node29" class="node">
+<title>proc~mapl_assert_return_code</title>
+<g id="a_proc~~get_file_times~2~~CallsGraph_node29"><a xlink:href="../proc/mapl_assert_return_code.html" xlink:title="MAPL_Assert_return_code">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="1194.87,-247.27 1047.6,-247.27 1047.6,-223 1194.87,-223 1194.87,-247.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1121.24" y="-231.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">MAPL_Assert_return_code</text>
+</a>
+</g>
+</g>
+<!-- interface~mapl_assert&#45;&gt;proc~mapl_assert_return_code -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge29" class="edge">
+<title>interface~mapl_assert&#45;&gt;proc~mapl_assert_return_code</title>
+<path fill="none" stroke="#7fff00" stroke-dasharray="5,2" d="M977.41,-217.8C994.59,-219.89 1015.58,-222.43 1036.12,-224.93"/>
+<polygon fill="#7fff00" stroke="#7fff00" points="1035.6,-228.39 1045.95,-226.12 1036.44,-221.44 1035.6,-228.39"/>
+</g>
+<!-- proc~get_attribute~2&#45;&gt;proc~mapl_return -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge32" class="edge">
+<title>proc~get_attribute~2&#45;&gt;proc~mapl_return</title>
+<path fill="none" stroke="#00ff00" d="M778.56,-256.26C795.93,-259.34 813.84,-265.02 828.33,-275.13 886.02,-315.42 917.72,-396.99 930.38,-436.98"/>
+<polygon fill="#00ff00" stroke="#00ff00" points="926.95,-437.74 933.2,-446.29 933.65,-435.71 926.95,-437.74"/>
+</g>
+<!-- proc~get_attribute~2&#45;&gt;interface~mapl_assert -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge30" class="edge">
+<title>proc~get_attribute~2&#45;&gt;interface~mapl_assert</title>
+<path fill="none" stroke="#00ff00" d="M778.38,-242.11C813.16,-235.76 855.17,-228.08 887.2,-222.23"/>
+<polygon fill="#00ff00" stroke="#00ff00" points="887.83,-225.67 897.04,-220.43 886.57,-218.79 887.83,-225.67"/>
+</g>
+<!-- proc~m_at~13 -->
+<g id="proc~~get_file_times~2~~CallsGraph_node26" class="node">
+<title>proc~m_at~13</title>
+<g id="a_proc~~get_file_times~2~~CallsGraph_node26"><a xlink:href="../proc/m_at~13.html" xlink:title="StringAttributeMap%m_at">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="1011.6,-267.27 864.33,-267.27 864.33,-243 1011.6,-243 1011.6,-267.27"/>
+<text xml:space="preserve" text-anchor="middle" x="937.97" y="-251.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">StringAttributeMap%m_at</text>
+</a>
+</g>
+</g>
+<!-- proc~get_attribute~2&#45;&gt;proc~m_at~13 -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge31" class="edge">
+<title>proc~get_attribute~2&#45;&gt;proc~m_at~13</title>
+<path fill="none" stroke="#00ff00" d="M778.38,-254.43C801.6,-254.53 828.04,-254.65 852.58,-254.76"/>
+<polygon fill="#00ff00" stroke="#00ff00" points="852.55,-258.26 862.57,-254.8 852.58,-251.26 852.55,-258.26"/>
+</g>
+<!-- proc~get_coordinate_data&#45;&gt;proc~mapl_return -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge33" class="edge">
+<title>proc~get_coordinate_data&#45;&gt;proc~mapl_return</title>
+<path fill="none" stroke="#00ff7f" d="M782.69,-489.55C797.75,-486.81 813.57,-483.9 828.33,-481.13 847.16,-477.61 867.81,-473.64 885.99,-470.11"/>
+<polygon fill="#00ff7f" stroke="#00ff7f" points="886.62,-473.56 895.77,-468.21 885.29,-466.69 886.62,-473.56"/>
+</g>
+<!-- proc~get_coordinate_info&#45;&gt;proc~get_dimension -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge38" class="edge">
+<title>proc~get_coordinate_info&#45;&gt;proc~get_dimension</title>
+<path fill="none" stroke="#00ffff" d="M458.59,-306.46C487.26,-352.59 587.03,-512.9 594.81,-523.13 625.2,-563.11 665.68,-605.42 689.83,-629.72"/>
+<polygon fill="#00ffff" stroke="#00ffff" points="687.32,-632.16 696.87,-636.75 692.27,-627.2 687.32,-632.16"/>
+</g>
+<!-- proc~get_coordinate_info&#45;&gt;proc~mapl_return -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge42" class="edge">
+<title>proc~get_coordinate_info&#45;&gt;proc~mapl_return</title>
+<path fill="none" stroke="#00ffff" d="M496.31,-306.72C516.1,-313.06 539.2,-321.65 558.81,-332.13 576.45,-341.57 576.41,-351.3 594.81,-359.13 691.56,-400.32 729.32,-361.73 828.33,-397.13 858.28,-407.85 889.38,-426.81 910.59,-441.14"/>
+<polygon fill="#00ffff" stroke="#00ffff" points="908.41,-443.89 918.63,-446.69 912.39,-438.13 908.41,-443.89"/>
+</g>
+<!-- proc~get_coordinate_info&#45;&gt;proc~mapl_verify -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge43" class="edge">
+<title>proc~get_coordinate_info&#45;&gt;proc~mapl_verify</title>
+<path fill="none" stroke="#00ffff" d="M461.42,-281.53C483.82,-255.17 538.87,-193.35 594.81,-153.13 618.05,-136.43 646.7,-121.78 669.68,-111.27"/>
+<polygon fill="#00ffff" stroke="#00ffff" points="671.05,-114.49 678.74,-107.21 668.19,-108.1 671.05,-114.49"/>
+</g>
+<!-- proc~get_coordinate_info&#45;&gt;interface~mapl_assert -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge34" class="edge">
+<title>proc~get_coordinate_info&#45;&gt;interface~mapl_assert</title>
+<path fill="none" stroke="#00ffff" d="M473.52,-281.66C501.18,-267.09 549.9,-243.64 594.81,-233.13 696.69,-209.32 820.03,-208.78 887.29,-210.78"/>
+<polygon fill="#00ffff" stroke="#00ffff" points="886.76,-214.27 896.87,-211.1 886.99,-207.27 886.76,-214.27"/>
+</g>
+<!-- proc~get_coordinate_info&#45;&gt;proc~get_attribute~2 -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge35" class="edge">
+<title>proc~get_coordinate_info&#45;&gt;proc~get_attribute~2</title>
+<path fill="none" stroke="#00ffff" d="M532.72,-281.53C565.03,-276.56 601.97,-270.87 633.77,-265.97"/>
+<polygon fill="#00ffff" stroke="#00ffff" points="633.94,-269.48 643.29,-264.5 632.88,-262.56 633.94,-269.48"/>
+</g>
+<!-- proc~get_coordinate_info&#45;&gt;proc~get_coordinate_data -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge36" class="edge">
+<title>proc~get_coordinate_info&#45;&gt;proc~get_coordinate_data</title>
+<path fill="none" stroke="#00ffff" d="M467.97,-306.57C491.17,-324.25 532.79,-358.66 558.81,-396.13 582.21,-429.83 562.78,-455.5 594.81,-481.13 595.95,-482.05 597.12,-482.93 598.32,-483.78"/>
+<polygon fill="#00ffff" stroke="#00ffff" points="596.27,-486.62 606.63,-488.84 599.91,-480.65 596.27,-486.62"/>
+</g>
+<!-- proc~get_coordinate_info&#45;&gt;proc~get_coordinate_variable -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge37" class="edge">
+<title>proc~get_coordinate_info&#45;&gt;proc~get_coordinate_variable</title>
+<path fill="none" stroke="#00ffff" d="M471.45,-281.73C493.34,-268.38 528.9,-246.33 558.81,-226.13 575.17,-215.09 576.81,-208.24 594.81,-200.13 603.75,-196.11 613.36,-192.68 623.09,-189.77"/>
+<polygon fill="#00ffff" stroke="#00ffff" points="623.95,-193.16 632.64,-187.1 622.07,-186.42 623.95,-193.16"/>
+</g>
+<!-- proc~get_coordinate_info&#45;&gt;proc~get_file_name -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge39" class="edge">
+<title>proc~get_coordinate_info&#45;&gt;proc~get_file_name</title>
+<path fill="none" stroke="#00ffff" d="M482.84,-306.71C506.44,-317.38 537.97,-334.7 558.81,-358.13 584.99,-387.58 563.83,-414.79 594.81,-439.13 598.65,-442.15 602.78,-444.79 607.12,-447.09"/>
+<polygon fill="#00ffff" stroke="#00ffff" points="605.64,-450.26 616.19,-451.24 608.55,-443.9 605.64,-450.26"/>
+</g>
+<!-- proc~get_coordinate_info&#45;&gt;proc~get_value -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge41" class="edge">
+<title>proc~get_coordinate_info&#45;&gt;proc~get_value</title>
+<path fill="none" stroke="#00ffff" d="M535.34,-306.67C543.77,-310.15 551.8,-314.56 558.81,-320.13 586.81,-342.4 566.64,-370.09 594.81,-392.13 603.3,-398.78 613.15,-403.79 623.46,-407.56"/>
+<polygon fill="#00ffff" stroke="#00ffff" points="622.29,-410.86 632.88,-410.6 624.44,-404.2 622.29,-410.86"/>
+</g>
+<!-- proc~get_ith_dimension -->
+<g id="proc~~get_file_times~2~~CallsGraph_node24" class="node">
+<title>proc~get_ith_dimension</title>
+<g id="a_proc~~get_file_times~2~~CallsGraph_node24"><a xlink:href="../proc/get_ith_dimension.html" xlink:title="Variable%get_ith_dimension">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="792.33,-308.27 630.81,-308.27 630.81,-284 792.33,-284 792.33,-308.27"/>
+<text xml:space="preserve" text-anchor="middle" x="711.57" y="-292.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Variable%get_ith_dimension</text>
+</a>
+</g>
+</g>
+<!-- proc~get_coordinate_info&#45;&gt;proc~get_ith_dimension -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge40" class="edge">
+<title>proc~get_coordinate_info&#45;&gt;proc~get_ith_dimension</title>
+<path fill="none" stroke="#00ffff" d="M559.16,-294.97C579.16,-295.12 599.88,-295.28 619.32,-295.43"/>
+<polygon fill="#00ffff" stroke="#00ffff" points="619.06,-298.93 629.09,-295.51 619.12,-291.93 619.06,-298.93"/>
+</g>
+<!-- proc~var_has_attr -->
+<g id="proc~~get_file_times~2~~CallsGraph_node30" class="node">
+<title>proc~var_has_attr</title>
+<g id="a_proc~~get_file_times~2~~CallsGraph_node30"><a xlink:href="../proc/var_has_attr.html" xlink:title="FileMetadataUtils%var_has_attr">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="800.21,-350.27 622.94,-350.27 622.94,-326 800.21,-326 800.21,-350.27"/>
+<text xml:space="preserve" text-anchor="middle" x="711.57" y="-334.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">FileMetadataUtils%var_has_attr</text>
+</a>
+</g>
+</g>
+<!-- proc~get_coordinate_info&#45;&gt;proc~var_has_attr -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge44" class="edge">
+<title>proc~get_coordinate_info&#45;&gt;proc~var_has_attr</title>
+<path fill="none" stroke="#00ffff" d="M525.33,-306.74C556.43,-312.01 592.75,-318.17 624.95,-323.63"/>
+<polygon fill="#00ffff" stroke="#00ffff" points="624.22,-327.05 634.66,-325.27 625.39,-320.15 624.22,-327.05"/>
+</g>
+<!-- proc~get_coordinate_variable&#45;&gt;proc~mapl_return -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge47" class="edge">
+<title>proc~get_coordinate_variable&#45;&gt;proc~mapl_return</title>
+<path fill="none" stroke="#007fff" d="M751.73,-186.71C776.27,-196.23 807.15,-211.42 828.33,-233.13 887.29,-293.59 919.14,-392.15 931.21,-436.82"/>
+<polygon fill="#007fff" stroke="#007fff" points="927.75,-437.42 933.66,-446.21 934.53,-435.65 927.75,-437.42"/>
+</g>
+<!-- proc~get_coordinate_variable&#45;&gt;interface~mapl_assert -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge45" class="edge">
+<title>proc~get_coordinate_variable&#45;&gt;interface~mapl_assert</title>
+<path fill="none" stroke="#007fff" d="M785.11,-186.74C818.61,-192.56 857.52,-199.33 887.56,-204.55"/>
+<polygon fill="#007fff" stroke="#007fff" points="886.67,-207.95 897.12,-206.21 887.87,-201.05 886.67,-207.95"/>
+</g>
+<!-- proc~m_at~14 -->
+<g id="proc~~get_file_times~2~~CallsGraph_node27" class="node">
+<title>proc~m_at~14</title>
+<g id="a_proc~~get_file_times~2~~CallsGraph_node27"><a xlink:href="../proc/m_at~14.html" xlink:title="StringVariableMap%m_at">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="1010.48,-183.27 865.46,-183.27 865.46,-159 1010.48,-159 1010.48,-183.27"/>
+<text xml:space="preserve" text-anchor="middle" x="937.97" y="-167.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">StringVariableMap%m_at</text>
+</a>
+</g>
+</g>
+<!-- proc~get_coordinate_variable&#45;&gt;proc~m_at~14 -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge46" class="edge">
+<title>proc~get_coordinate_variable&#45;&gt;proc~m_at~14</title>
+<path fill="none" stroke="#007fff" d="M821.15,-172.68C832.08,-172.54 843.05,-172.39 853.65,-172.25"/>
+<polygon fill="#007fff" stroke="#007fff" points="853.53,-175.75 863.48,-172.12 853.44,-168.75 853.53,-175.75"/>
+</g>
+<!-- proc~get_error_message&#45;&gt;at -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge48" class="edge">
+<title>proc~get_error_message&#45;&gt;at</title>
+<path fill="none" stroke="#0000ff" d="M1137,-509.77C1160.42,-529.82 1206.3,-569.09 1234.27,-593.03"/>
+<polygon fill="#0000ff" stroke="#0000ff" points="1231.99,-595.69 1241.86,-599.53 1236.54,-590.37 1231.99,-595.69"/>
+</g>
+<!-- insert -->
+<g id="proc~~get_file_times~2~~CallsGraph_node23" class="node">
+<title>insert</title>
+<polygon fill="#777777" stroke="#777777" points="1285.76,-509.27 1231.76,-509.27 1231.76,-485 1285.76,-485 1285.76,-509.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1258.76" y="-493.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">insert</text>
+</g>
+<!-- proc~get_error_message&#45;&gt;insert -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge49" class="edge">
+<title>proc~get_error_message&#45;&gt;insert</title>
+<path fill="none" stroke="#0000ff" d="M1178.14,-497.13C1192.32,-497.13 1207.21,-497.13 1220.23,-497.13"/>
+<polygon fill="#0000ff" stroke="#0000ff" points="1220.07,-500.64 1230.07,-497.14 1220.07,-493.64 1220.07,-500.64"/>
+</g>
+<!-- proc~get_file_name&#45;&gt;proc~mapl_return -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge50" class="edge">
+<title>proc~get_file_name&#45;&gt;proc~mapl_return</title>
+<path fill="none" stroke="#7f00ff" d="M805.46,-460.13C833.02,-460.13 862.19,-460.13 886.03,-460.13"/>
+<polygon fill="#7f00ff" stroke="#7f00ff" points="885.76,-463.64 895.76,-460.14 885.76,-456.64 885.76,-463.64"/>
+</g>
+<!-- proc~get_value&#45;&gt;proc~mapl_return -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge51" class="edge">
+<title>proc~get_value&#45;&gt;proc~mapl_return</title>
+<path fill="none" stroke="#ff00ff" d="M782.69,-430.72C797.75,-433.46 813.57,-436.37 828.33,-439.13 847.16,-442.66 867.81,-446.63 885.99,-450.16"/>
+<polygon fill="#ff00ff" stroke="#ff00ff" points="885.29,-453.58 895.77,-452.06 886.62,-446.71 885.29,-453.58"/>
+</g>
+<!-- proc~initialize~14 -->
+<g id="proc~~get_file_times~2~~CallsGraph_node25" class="node">
+<title>proc~initialize~14</title>
+<g id="a_proc~~get_file_times~2~~CallsGraph_node25"><a xlink:href="../proc/initialize~14.html" xlink:title="initialize">
+<polygon fill="#d9534f" stroke="#d9534f" points="1286.64,-153.27 1230.87,-153.27 1230.87,-129 1286.64,-129 1286.64,-153.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1258.76" y="-137.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">initialize</text>
+</a>
+</g>
+</g>
+<!-- proc~mapl_throw_exception&#45;&gt;proc~initialize~14 -->
+<g id="proc~~get_file_times~2~~CallsGraph_edge52" class="edge">
+<title>proc~mapl_throw_exception&#45;&gt;proc~initialize~14</title>
+<path fill="none" stroke="#ff007f" d="M1187.22,-141.13C1198.25,-141.13 1209.38,-141.13 1219.44,-141.13"/>
+<polygon fill="#ff007f" stroke="#ff007f" points="1219.17,-144.64 1229.17,-141.14 1219.17,-137.64 1219.17,-144.64"/>
 </g>
 </g>
 </svg>
@@ -785,31 +986,46 @@ large graphs.</div>
 <!-- Generated by graphviz version 14.1.2 (0)
  -->
 <!-- Title: proc~~get_file_times~2~~CalledByGraph Pages: 1 -->
-<svg id="procget_file_times2CalledByGraph" width="189pt" height="32pt"
- viewBox="0.00 0.00 189.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg id="procget_file_times2CalledByGraph" width="288pt" height="32pt"
+ viewBox="0.00 0.00 288.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="proc~~get_file_times~2~~CalledByGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 28.27)">
 <title>proc~~get_file_times~2~~CalledByGraph</title>
-<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 185.29,-28.27 185.29,4 -4,4"/>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 283.54,-28.27 283.54,4 -4,4"/>
 <!-- proc~get_file_times~2 -->
 <g id="proc~~get_file_times~2~~CalledByGraph_node1" class="node">
 <title>proc~get_file_times~2</title>
-<polygon fill="none" stroke="black" points="181.29,-24.27 96.27,-24.27 96.27,0 181.29,0 181.29,-24.27"/>
-<text xml:space="preserve" text-anchor="middle" x="138.78" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">get_file_times</text>
+<polygon fill="none" stroke="black" points="279.54,-24.27 194.52,-24.27 194.52,0 279.54,0 279.54,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="237.03" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">get_file_times</text>
 </g>
-<!-- program~time_ave -->
+<!-- proc~main -->
 <g id="proc~~get_file_times~2~~CalledByGraph_node2" class="node">
-<title>program~time_ave</title>
-<g id="a_proc~~get_file_times~2~~CalledByGraph_node2"><a xlink:href="../program/time_ave.html" xlink:title="time_ave">
-<polygon fill="#f0ad4e" stroke="#f0ad4e" points="60.27,-24.27 0,-24.27 0,0 60.27,0 60.27,-24.27"/>
-<text xml:space="preserve" text-anchor="middle" x="30.13" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">time_ave</text>
+<title>proc~main</title>
+<g id="a_proc~~get_file_times~2~~CalledByGraph_node2"><a xlink:href="../proc/main.html" xlink:title="main">
+<polygon fill="#d9534f" stroke="#d9534f" points="158.52,-24.27 104.52,-24.27 104.52,0 158.52,0 158.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="131.52" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">main</text>
 </a>
 </g>
 </g>
-<!-- program~time_ave&#45;&gt;proc~get_file_times~2 -->
+<!-- proc~main&#45;&gt;proc~get_file_times~2 -->
 <g id="proc~~get_file_times~2~~CalledByGraph_edge1" class="edge">
-<title>program~time_ave&#45;&gt;proc~get_file_times~2</title>
-<path fill="none" stroke="#ff0000" d="M60.56,-12.13C68.1,-12.13 76.45,-12.13 84.79,-12.13"/>
-<polygon fill="#ff0000" stroke="#ff0000" points="84.57,-15.64 94.57,-12.14 84.57,-8.64 84.57,-15.64"/>
+<title>proc~main&#45;&gt;proc~get_file_times~2</title>
+<path fill="none" stroke="#ff0000" d="M158.91,-12.13C166.32,-12.13 174.65,-12.13 183.03,-12.13"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="182.89,-15.64 192.89,-12.14 182.89,-8.64 182.89,-15.64"/>
+</g>
+<!-- program~regrid_util -->
+<g id="proc~~get_file_times~2~~CalledByGraph_node3" class="node">
+<title>program~regrid_util</title>
+<g id="a_proc~~get_file_times~2~~CalledByGraph_node3"><a xlink:href="../program/regrid_util.html" xlink:title="Regrid_Util">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="68.52,-24.27 0,-24.27 0,0 68.52,0 68.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="34.26" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Regrid_Util</text>
+</a>
+</g>
+</g>
+<!-- program~regrid_util&#45;&gt;proc~main -->
+<g id="proc~~get_file_times~2~~CalledByGraph_edge2" class="edge">
+<title>program~regrid_util&#45;&gt;proc~main</title>
+<path fill="none" stroke="#ff0000" d="M68.85,-12.13C76.62,-12.13 84.94,-12.13 92.88,-12.13"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="92.6,-15.64 102.6,-12.14 92.6,-8.64 92.6,-15.64"/>
 </g>
 </g>
 </svg>
@@ -908,39 +1124,49 @@ large graphs.</div>
     
     <section>
     <h2><span class="anchor" id="src"></span>Source Code</h2>
-    <div class="hl codehilite"><pre><span></span><span class="w">   </span><span class="k">subroutine </span><span class="n">get_file_times</span><span class="p">(</span><span class="n">file_metadata</span><span class="p">,</span><span class="n">num_times</span><span class="p">,</span><span class="n">time_series</span><span class="p">,</span><span class="n">time_interval</span><span class="p">,</span><span class="n">yymmdd</span><span class="p">,</span><span class="n">hhmmss</span><span class="p">,</span><span class="n">rc</span><span class="p">)</span>
-<span class="w">      </span><span class="k">type</span><span class="p">(</span><span class="n">FileMetadataUtils</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">file_metadata</span>
-<span class="w">      </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">num_times</span>
-<span class="w">      </span><span class="k">type</span><span class="p">(</span><span class="n">ESMF_Time</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">time_series</span><span class="p">(:)</span>
-<span class="w">      </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">yymmdd</span><span class="p">(:)</span>
-<span class="w">      </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">hhmmss</span><span class="p">(:)</span>
-<span class="w">      </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">time_interval</span>
+    <div class="hl codehilite"><pre><span></span><span class="w">   </span><span class="k">subroutine </span><span class="n">get_file_times</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span><span class="nb">itime</span><span class="p">,</span><span class="n">alltimes</span><span class="p">,</span><span class="n">tseries</span><span class="p">,</span><span class="n">timeInterval</span><span class="p">,</span><span class="n">tint</span><span class="p">,</span><span class="n">tsteps</span><span class="p">,</span><span class="n">rc</span><span class="p">)</span>
+<span class="w">      </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">filename</span>
+<span class="w">      </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="nb">itime</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">      </span><span class="kt">logical</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">alltimes</span>
+<span class="w">      </span><span class="k">type</span><span class="p">(</span><span class="n">ESMF_Time</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tseries</span><span class="p">(:)</span>
+<span class="w">      </span><span class="k">type</span><span class="p">(</span><span class="n">ESMF_TimeInterval</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">timeInterval</span>
+<span class="w">      </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tint</span>
+<span class="w">      </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tsteps</span>
 <span class="w">      </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">rc</span>
 
 <span class="w">      </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">status</span>
-<span class="w">      </span><span class="k">type</span><span class="p">(</span><span class="n">ESMF_TimeInterval</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">esmf_time_interval</span>
-<span class="w">      </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">hour</span><span class="p">,</span><span class="w"> </span><span class="n">minute</span><span class="p">,</span><span class="w"> </span><span class="nb">second</span><span class="p">,</span><span class="w"> </span><span class="n">year</span><span class="p">,</span><span class="w"> </span><span class="n">month</span><span class="p">,</span><span class="w"> </span><span class="n">day</span><span class="p">,</span><span class="w"> </span><span class="n">i</span>
+<span class="w">      </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="nb">second</span><span class="p">,</span><span class="n">minute</span><span class="p">,</span><span class="n">hour</span><span class="p">,</span><span class="n">day</span><span class="p">,</span><span class="n">month</span><span class="p">,</span><span class="n">year</span>
+<span class="w">      </span><span class="k">type</span><span class="p">(</span><span class="n">NetCDF4_fileFormatter</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">formatter</span>
+<span class="w">      </span><span class="k">type</span><span class="p">(</span><span class="n">FileMetadata</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">basic_metadata</span>
+<span class="w">      </span><span class="k">type</span><span class="p">(</span><span class="n">FileMetadataUtils</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">metadata</span>
 
-<span class="w">      </span><span class="n">num_times</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">file_metadata</span><span class="p">%</span><span class="n">get_dimension</span><span class="p">(</span><span class="s1">'time'</span><span class="p">,</span><span class="err">_</span><span class="n">RC</span><span class="p">)</span>
-<span class="w">      </span><span class="k">call </span><span class="n">file_metadata</span><span class="p">%</span><span class="n">get_time_info</span><span class="p">(</span><span class="n">timeVector</span><span class="o">=</span><span class="n">time_series</span><span class="p">,</span><span class="err">_</span><span class="n">RC</span><span class="p">)</span>
-<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">num_times</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
-<span class="k">         </span><span class="n">time_interval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">file_metadata</span><span class="p">%</span><span class="n">get_var_attr_int32</span><span class="p">(</span><span class="s1">'time'</span><span class="p">,</span><span class="s1">'time_increment'</span><span class="p">,</span><span class="err">_</span><span class="n">RC</span><span class="p">)</span>
-<span class="w">      </span><span class="k">else if</span><span class="w"> </span><span class="p">(</span><span class="n">num_times</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
-<span class="k">         </span><span class="n">esmf_time_interval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">time_series</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">-</span><span class="n">time_series</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<span class="w">         </span><span class="k">call </span><span class="n">ESMF_TimeIntervalGet</span><span class="p">(</span><span class="n">esmf_time_interval</span><span class="p">,</span><span class="n">h</span><span class="o">=</span><span class="n">hour</span><span class="p">,</span><span class="n">m</span><span class="o">=</span><span class="n">minute</span><span class="p">,</span><span class="n">s</span><span class="o">=</span><span class="nb">second</span><span class="p">,</span><span class="err">_</span><span class="n">RC</span><span class="p">)</span>
-<span class="w">         </span><span class="n">time_interval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hour</span><span class="o">*</span><span class="mi">10000</span><span class="o">+</span><span class="n">minute</span><span class="o">*</span><span class="mi">100</span><span class="o">+</span><span class="nb">second</span>
-<span class="nb">      </span><span class="k">end if</span>
+<span class="w">      </span><span class="k">call </span><span class="n">formatter</span><span class="p">%</span><span class="k">open</span><span class="p">(</span><span class="nb">trim</span><span class="p">(</span><span class="n">filename</span><span class="p">),</span><span class="n">pFIO_Read</span><span class="p">,</span><span class="err">_</span><span class="n">RC</span><span class="p">)</span>
+<span class="w">      </span><span class="n">basic_metadata</span><span class="o">=</span><span class="n">formatter</span><span class="p">%</span><span class="k">read</span><span class="p">(</span><span class="err">_</span><span class="n">RC</span><span class="p">)</span>
+<span class="w">      </span><span class="k">call </span><span class="n">metadata</span><span class="p">%</span><span class="n">create</span><span class="p">(</span><span class="n">basic_metadata</span><span class="p">,</span><span class="nb">trim</span><span class="p">(</span><span class="n">filename</span><span class="p">))</span>
 
-<span class="k">      allocate</span><span class="p">(</span><span class="n">yymmdd</span><span class="p">(</span><span class="n">num_times</span><span class="p">),</span><span class="n">hhmmss</span><span class="p">(</span><span class="n">num_times</span><span class="p">))</span>
-<span class="w">      </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="n">num_times</span>
-<span class="w">         </span><span class="k">call </span><span class="n">ESMF_TimeGet</span><span class="p">(</span><span class="n">time_series</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="n">yy</span><span class="o">=</span><span class="n">year</span><span class="p">,</span><span class="n">mm</span><span class="o">=</span><span class="n">month</span><span class="p">,</span><span class="n">dd</span><span class="o">=</span><span class="n">day</span><span class="p">,</span><span class="n">h</span><span class="o">=</span><span class="n">hour</span><span class="p">,</span><span class="n">m</span><span class="o">=</span><span class="n">minute</span><span class="p">,</span><span class="n">s</span><span class="o">=</span><span class="nb">second</span><span class="p">,</span><span class="err">_</span><span class="n">RC</span><span class="p">)</span>
-<span class="w">         </span><span class="n">yymmdd</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="o">=</span><span class="n">year</span><span class="o">*</span><span class="mi">10000</span><span class="o">+</span><span class="n">month</span><span class="o">*</span><span class="mi">100</span><span class="o">+</span><span class="n">day</span>
-<span class="w">         </span><span class="n">hhmmss</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="o">=</span><span class="n">hour</span><span class="o">*</span><span class="mi">10000</span><span class="o">+</span><span class="n">minute</span><span class="o">*</span><span class="mi">100</span><span class="o">+</span><span class="nb">second</span>
-<span class="nb">      </span><span class="k">enddo</span>
-<span class="k">      if</span><span class="w"> </span><span class="p">(</span><span class="nb">present</span><span class="p">(</span><span class="n">rc</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
-<span class="k">         </span><span class="n">rc</span><span class="o">=</span><span class="err">_</span><span class="n">SUCCESS</span>
+<span class="w">      </span><span class="k">call </span><span class="n">formatter</span><span class="p">%</span><span class="k">close</span><span class="p">(</span><span class="err">_</span><span class="n">RC</span><span class="p">)</span>
+
+<span class="w">      </span><span class="n">tsteps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">metadata</span><span class="p">%</span><span class="n">get_dimension</span><span class="p">(</span><span class="s1">'time'</span><span class="p">,</span><span class="err">_</span><span class="n">RC</span><span class="p">)</span>
+<span class="w">      </span><span class="k">call </span><span class="n">metadata</span><span class="p">%</span><span class="n">get_time_info</span><span class="p">(</span><span class="n">timeVector</span><span class="o">=</span><span class="n">tSeries</span><span class="p">,</span><span class="err">_</span><span class="n">RC</span><span class="p">)</span>
+
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="n">allTimes</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">         </span><span class="n">tSteps</span><span class="o">=</span><span class="mi">1</span>
+<span class="w">         </span><span class="k">call </span><span class="n">UnpackDateTIme</span><span class="p">(</span><span class="nb">itime</span><span class="p">,</span><span class="n">year</span><span class="p">,</span><span class="n">month</span><span class="p">,</span><span class="n">day</span><span class="p">,</span><span class="n">hour</span><span class="p">,</span><span class="n">minute</span><span class="p">,</span><span class="nb">second</span><span class="p">)</span>
+<span class="w">         </span><span class="k">deallocate</span><span class="p">(</span><span class="n">tSeries</span><span class="p">)</span>
+<span class="w">         </span><span class="k">allocate</span><span class="p">(</span><span class="n">tSeries</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="w">         </span><span class="k">call </span><span class="n">ESMF_TimeSet</span><span class="p">(</span><span class="n">tSeries</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">yy</span><span class="o">=</span><span class="n">year</span><span class="p">,</span><span class="w"> </span><span class="n">mm</span><span class="o">=</span><span class="n">month</span><span class="p">,</span><span class="w"> </span><span class="n">dd</span><span class="o">=</span><span class="n">day</span><span class="p">,</span><span class="w">  </span><span class="n">h</span><span class="o">=</span><span class="n">hour</span><span class="p">,</span><span class="w">  </span><span class="n">m</span><span class="o">=</span><span class="n">minute</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="o">=</span><span class="nb">second</span><span class="p">,</span><span class="err">_</span><span class="n">RC</span><span class="p">)</span>
 <span class="w">      </span><span class="k">end if</span>
-<span class="k">   end subroutine </span><span class="n">get_file_times</span>
+<span class="k">      if</span><span class="w"> </span><span class="p">(</span><span class="n">tSteps</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">         call </span><span class="n">ESMF_TimeIntervalSet</span><span class="p">(</span><span class="w"> </span><span class="n">TimeInterval</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="err">_</span><span class="n">RC</span><span class="w"> </span><span class="p">)</span>
+<span class="w">      </span><span class="k">else</span>
+<span class="k">         </span><span class="n">TimeInterval</span><span class="o">=</span><span class="n">tSeries</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">-</span><span class="n">tSeries</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">      </span><span class="k">end if</span>
+<span class="k">      call </span><span class="n">ESMF_TimeIntervalGet</span><span class="p">(</span><span class="n">TimeInterval</span><span class="p">,</span><span class="n">h</span><span class="o">=</span><span class="n">hour</span><span class="p">,</span><span class="n">m</span><span class="o">=</span><span class="n">minute</span><span class="p">,</span><span class="n">s</span><span class="o">=</span><span class="nb">second</span><span class="p">,</span><span class="err">_</span><span class="n">RC</span><span class="p">)</span>
+<span class="w">      </span><span class="n">tint</span><span class="o">=</span><span class="n">hour</span><span class="o">*</span><span class="mi">10000</span><span class="o">+</span><span class="n">minute</span><span class="o">*</span><span class="mi">100</span><span class="o">+</span><span class="nb">second</span>
+
+<span class="nb">      </span><span class="err">_</span><span class="n">RETURN</span><span class="p">(</span><span class="err">_</span><span class="n">SUCCESS</span><span class="p">)</span>
+
+<span class="w">   </span><span class="k">end subroutine </span><span class="n">get_file_times</span>
 </pre></div>
 
     </section>
@@ -964,7 +1190,7 @@ large graphs.</div>
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-11-09T19:19:12.812893+0000             </p>
+ on 2026-12-01T17:11:30.887434+0000             </p>
           </div>
         </div>
         <br>
