@@ -1,16 +1,16 @@
 #include "MAPL.h"
+submodule (mapl_LatLonGeomSpec_mod) make_geom_smod
 
-submodule (mapl_XYGeomSpec_mod) make_geom_smod
    use mapl_ErrorHandling_mod
-   use mapl_InternalConstants_mod
    use esmf
-   implicit none
+
+   implicit none (type, external)
 
 contains
 
    module function make_geom(this, rc) result(geom)
       type(ESMF_Geom) :: geom
-      class(XYGeomSpec), intent(in) :: this
+      class(LatLonGeomSpec), intent(in) :: this
       integer, optional, intent(out) :: rc
 
       integer :: status
@@ -18,17 +18,8 @@ contains
       character(:), allocatable :: name
 
       if (this%has_name()) name = this%get_name()
-      grid = create_basic_grid(this, _RC)
-
-      select case (this%get_coord_mode())
-      case (XY_COORD_ABI)
-         call fill_coordinates_abi(this, grid, _RC)
-      case default
-         call fill_coordinates(this, grid, _RC)
-      end select
-
-      call add_mask(this, grid, _RC)
-
+      grid = create_basic_grid(this, name=name, _RC)
+      call fill_coordinates(this, grid, _RC)
       geom = ESMF_GeomCreate(grid=grid, _RC)
 
       _RETURN(_SUCCESS)

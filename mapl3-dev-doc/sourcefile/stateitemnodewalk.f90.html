@@ -1,0 +1,918 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="MAPL is a foundation layer of the GEOS architecture, whose original purpose is to supplement the Earth System Modeling Framework (ESMF)">
+    <meta name="author" content="The MAPL Developers" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>StateItemNodeWalk.F90 &ndash; MAPL</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">MAPL </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/absint.html">Abstract Interfaces</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>StateItemNodeWalk.F90
+      <small>Source File</small>
+      
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.0% of total for source files.">46 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/StateItemNodeWalk.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+            <li class="breadcrumb-item active" aria-current="page">StateItemNodeWalk.F90</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+        <div id="sidebar">
+      <h3>Contents</h3>
+  
+  
+  
+  
+  
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#mods-0"
+         aria-expanded="false" aria-controls="mods-0">
+         <h4 class="card-header bg-primary text-white">Modules</h4>
+      </a>
+      <div id="mods-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/mapl_stateitemnodewalk_mod.html">mapl_StateItemNodeWalk_mod</a>
+        </div>
+      </div>
+    </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../sourcefile/stateitemnodewalk.f90.html#src">StateItemNodeWalk.F90</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+    <div class="col-md-9" id='text'>
+      
+      <br>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">This file depends on</h3>
+          </div>
+          <div class="card-body">
+            <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: sourcefile~~stateitemnodewalk.f90~~EfferentGraph Pages: 1 -->
+<svg id="sourcefilestateitemnodewalkf90EfferentGraph" width="641pt" height="537pt"
+ viewBox="0.00 0.00 641.00 537.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph" class="graph" transform="scale(0.733326 0.733326) rotate(0) translate(4 728.58)">
+<title>sourcefile~~stateitemnodewalk.f90~~EfferentGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-728.58 870.1,-728.58 870.1,4 -4,4"/>
+<!-- sourcefile~stateitemnodewalk.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node1" class="node">
+<title>sourcefile~stateitemnodewalk.f90</title>
+<polygon fill="none" stroke="black" points="866.1,-392.58 727.08,-392.58 727.08,-368.31 866.1,-368.31 866.1,-392.58"/>
+<text xml:space="preserve" text-anchor="middle" x="796.59" y="-376.84" font-family="Helvetica,sans-Serif" font-size="10.50">StateItemNodeWalk.F90</text>
+</g>
+<!-- sourcefile~componentgraph.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node2" class="node">
+<title>sourcefile~componentgraph.f90</title>
+<g id="a_sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node2"><a xlink:href="../sourcefile/componentgraph.f90.html" xlink:title="ComponentGraph.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="691.08,-392.58 561.81,-392.58 561.81,-368.31 691.08,-368.31 691.08,-392.58"/>
+<text xml:space="preserve" text-anchor="middle" x="626.45" y="-376.84" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ComponentGraph.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~stateitemnodewalk.f90&#45;&gt;sourcefile~componentgraph.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge1" class="edge">
+<title>sourcefile~stateitemnodewalk.f90&#45;&gt;sourcefile~componentgraph.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M726.71,-380.44C718.76,-380.44 710.62,-380.44 702.59,-380.44"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="702.86,-376.94 692.86,-380.44 702.86,-383.94 702.86,-376.94"/>
+</g>
+<!-- sourcefile~errorhandling.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node3" class="node">
+<title>sourcefile~errorhandling.f90</title>
+<g id="a_sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node3"><a xlink:href="../sourcefile/errorhandling.f90.html" xlink:title="ErrorHandling.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="280.67,-268.58 172.4,-268.58 172.4,-244.31 280.67,-244.31 280.67,-268.58"/>
+<text xml:space="preserve" text-anchor="middle" x="226.53" y="-252.84" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ErrorHandling.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~stateitemnodewalk.f90&#45;&gt;sourcefile~errorhandling.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge2" class="edge">
+<title>sourcefile~stateitemnodewalk.f90&#45;&gt;sourcefile~errorhandling.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M790.98,-368.16C770.27,-314.95 680,-103.67 525.81,-27.44 457.27,6.44 419.62,11.44 353.79,-27.44 276.67,-72.99 243.43,-184.33 232.24,-233.01"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="228.88,-231.97 230.18,-242.48 235.72,-233.46 228.88,-231.97"/>
+</g>
+<!-- sourcefile~graphnode.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node4" class="node">
+<title>sourcefile~graphnode.f90</title>
+<g id="a_sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node4"><a xlink:href="../sourcefile/graphnode.f90.html" xlink:title="GraphNode.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="487.19,-724.58 392.42,-724.58 392.42,-700.31 487.19,-700.31 487.19,-724.58"/>
+<text xml:space="preserve" text-anchor="middle" x="439.8" y="-708.84" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">GraphNode.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~stateitemnodewalk.f90&#45;&gt;sourcefile~graphnode.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge3" class="edge">
+<title>sourcefile~stateitemnodewalk.f90&#45;&gt;sourcefile~graphnode.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M625.45,-670.44C586.07,-691.25 536.65,-701.8 498.85,-707.12"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="498.48,-703.64 489.02,-708.41 499.39,-710.58 498.48,-703.64"/>
+</g>
+<!-- sourcefile~nodeidset.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node5" class="node">
+<title>sourcefile~nodeidset.f90</title>
+<g id="a_sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node5"><a xlink:href="../sourcefile/nodeidset.f90.html" xlink:title="NodeIdSet.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="484.19,-682.58 395.42,-682.58 395.42,-658.31 484.19,-658.31 484.19,-682.58"/>
+<text xml:space="preserve" text-anchor="middle" x="439.8" y="-666.84" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">NodeIdSet.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~stateitemnodewalk.f90&#45;&gt;sourcefile~nodeidset.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge4" class="edge">
+<title>sourcefile~stateitemnodewalk.f90&#45;&gt;sourcefile~nodeidset.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M625.45,-670.44C585.72,-691.44 534.14,-689.44 495.6,-683.34"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="496.54,-679.95 486.08,-681.69 495.34,-686.84 496.54,-679.95"/>
+</g>
+<!-- sourcefile~stateitemnode.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node6" class="node">
+<title>sourcefile~stateitemnode.f90</title>
+<g id="a_sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node6"><a xlink:href="../sourcefile/stateitemnode.f90.html" xlink:title="StateItemNode.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="496.56,-602.58 383.04,-602.58 383.04,-578.31 496.56,-578.31 496.56,-602.58"/>
+<text xml:space="preserve" text-anchor="middle" x="439.8" y="-586.84" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">StateItemNode.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~stateitemnodewalk.f90&#45;&gt;sourcefile~stateitemnode.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge5" class="edge">
+<title>sourcefile~stateitemnodewalk.f90&#45;&gt;sourcefile~stateitemnode.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M793.2,-392.8C783.27,-440.22 740.38,-610.75 627.45,-670.44"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M625.45,-670.44C596.93,-685.51 513.51,-637.24 469.21,-609.15"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="471.2,-606.26 460.89,-603.81 467.41,-612.15 471.2,-606.26"/>
+</g>
+<!-- sourcefile~componentgraph.f90&#45;&gt;sourcefile~errorhandling.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge9" class="edge">
+<title>sourcefile~componentgraph.f90&#45;&gt;sourcefile~errorhandling.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M618.07,-367.87C603.71,-344.73 569.51,-295.89 525.81,-275.44 451.48,-240.66 355.14,-241.6 292.36,-247.4"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="292.15,-243.91 282.55,-248.39 292.85,-250.87 292.15,-243.91"/>
+</g>
+<!-- sourcefile~componentgraph.f90&#45;&gt;sourcefile~graphnode.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge10" class="edge">
+<title>sourcefile~componentgraph.f90&#45;&gt;sourcefile~graphnode.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M625.48,-393.06C624.91,-440.1 616.33,-606.87 525.81,-691.44 518.14,-698.61 508.43,-703.43 498.33,-706.66"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="497.54,-703.25 488.76,-709.19 499.32,-710.02 497.54,-703.25"/>
+</g>
+<!-- sourcefile~componentgraph.f90&#45;&gt;sourcefile~nodeidset.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge15" class="edge">
+<title>sourcefile~componentgraph.f90&#45;&gt;sourcefile~nodeidset.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M624.51,-393.04C620.69,-435.15 602.63,-572.39 525.81,-644.44 517.28,-652.44 506.35,-657.98 495.19,-661.82"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="494.53,-658.37 485.94,-664.57 496.52,-665.08 494.53,-658.37"/>
+</g>
+<!-- sourcefile~componentgraph.f90&#45;&gt;sourcefile~stateitemnode.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge22" class="edge">
+<title>sourcefile~componentgraph.f90&#45;&gt;sourcefile~stateitemnode.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M622.66,-392.87C614.37,-426.84 586.57,-521.9 525.81,-569.44 520.31,-573.74 514.05,-577.18 507.47,-579.92"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="506.61,-576.51 498.37,-583.17 508.96,-583.1 506.61,-576.51"/>
+</g>
+<!-- sourcefile~dependencynetwork.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node11" class="node">
+<title>sourcefile~dependencynetwork.f90</title>
+<g id="a_sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node11"><a xlink:href="../sourcefile/dependencynetwork.f90.html" xlink:title="DependencyNetwork.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="512.31,-60.58 367.29,-60.58 367.29,-36.31 512.31,-36.31 512.31,-60.58"/>
+<text xml:space="preserve" text-anchor="middle" x="439.8" y="-44.84" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">DependencyNetwork.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~componentgraph.f90&#45;&gt;sourcefile~dependencynetwork.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge6" class="edge">
+<title>sourcefile~componentgraph.f90&#45;&gt;sourcefile~dependencynetwork.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M625.48,-367.82C624.91,-320.78 616.33,-154.02 525.81,-69.44 524.72,-68.42 523.58,-67.44 522.41,-66.52"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="524.34,-63.6 514.05,-61.07 520.52,-69.46 524.34,-63.6"/>
+</g>
+<!-- sourcefile~dependencynetworkid.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node12" class="node">
+<title>sourcefile~dependencynetworkid.f90</title>
+<g id="a_sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node12"><a xlink:href="../sourcefile/dependencynetworkid.f90.html" xlink:title="DependencyNetworkId.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="517.19,-560.58 362.42,-560.58 362.42,-536.31 517.19,-536.31 517.19,-560.58"/>
+<text xml:space="preserve" text-anchor="middle" x="439.8" y="-544.84" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">DependencyNetworkId.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~componentgraph.f90&#45;&gt;sourcefile~dependencynetworkid.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge7" class="edge">
+<title>sourcefile~componentgraph.f90&#45;&gt;sourcefile~dependencynetworkid.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M620.66,-392.97C609.08,-421.59 576.65,-492.01 525.81,-527.44 524.03,-528.68 522.19,-529.85 520.29,-530.94"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="519.17,-527.59 511.79,-535.2 522.3,-533.85 519.17,-527.59"/>
+</g>
+<!-- sourcefile~dependencynetworkidset.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node13" class="node">
+<title>sourcefile~dependencynetworkidset.f90</title>
+<g id="a_sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node13"><a xlink:href="../sourcefile/dependencynetworkidset.f90.html" xlink:title="DependencyNetworkIdSet.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="525.81,-518.58 353.79,-518.58 353.79,-494.31 525.81,-494.31 525.81,-518.58"/>
+<text xml:space="preserve" text-anchor="middle" x="439.8" y="-502.84" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">DependencyNetworkIdSet.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~componentgraph.f90&#45;&gt;sourcefile~dependencynetworkidset.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge8" class="edge">
+<title>sourcefile~componentgraph.f90&#45;&gt;sourcefile~dependencynetworkidset.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M617.22,-392.99C601.97,-415.22 567.08,-461.43 525.81,-485.44 523.34,-486.88 520.77,-488.22 518.13,-489.47"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="516.95,-486.17 509.08,-493.26 519.66,-492.62 516.95,-486.17"/>
+</g>
+<!-- sourcefile~hierarchyid.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node15" class="node">
+<title>sourcefile~hierarchyid.f90</title>
+<g id="a_sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node15"><a xlink:href="../sourcefile/hierarchyid.f90.html" xlink:title="HierarchyId.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="487.56,-476.58 392.04,-476.58 392.04,-452.31 487.56,-452.31 487.56,-476.58"/>
+<text xml:space="preserve" text-anchor="middle" x="439.8" y="-460.84" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">HierarchyId.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~componentgraph.f90&#45;&gt;sourcefile~hierarchyid.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge11" class="edge">
+<title>sourcefile~componentgraph.f90&#45;&gt;sourcefile~hierarchyid.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M609.43,-392.88C590.46,-407.04 557.44,-429.96 525.81,-443.44 517.36,-447.04 508.16,-450.12 499.04,-452.71"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="498.24,-449.3 489.47,-455.24 500.03,-456.06 498.24,-449.3"/>
+</g>
+<!-- sourcefile~hierarchyregistry.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node16" class="node">
+<title>sourcefile~hierarchyregistry.f90</title>
+<g id="a_sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node16"><a xlink:href="../sourcefile/hierarchyregistry.f90.html" xlink:title="HierarchyRegistry.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="503.31,-434.58 376.29,-434.58 376.29,-410.31 503.31,-410.31 503.31,-434.58"/>
+<text xml:space="preserve" text-anchor="middle" x="439.8" y="-418.84" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">HierarchyRegistry.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~componentgraph.f90&#45;&gt;sourcefile~hierarchyregistry.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge12" class="edge">
+<title>sourcefile~componentgraph.f90&#45;&gt;sourcefile~hierarchyregistry.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M570.05,-393.04C550.33,-397.53 527.92,-402.62 507.36,-407.3"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="506.61,-403.88 497.64,-409.51 508.16,-410.71 506.61,-403.88"/>
+</g>
+<!-- sourcefile~hierarchyresources.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node17" class="node">
+<title>sourcefile~hierarchyresources.f90</title>
+<g id="a_sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node17"><a xlink:href="../sourcefile/hierarchyresources.f90.html" xlink:title="HierarchyResources.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="509.69,-392.58 369.92,-392.58 369.92,-368.31 509.69,-368.31 509.69,-392.58"/>
+<text xml:space="preserve" text-anchor="middle" x="439.8" y="-376.84" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">HierarchyResources.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~componentgraph.f90&#45;&gt;sourcefile~hierarchyresources.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge13" class="edge">
+<title>sourcefile~componentgraph.f90&#45;&gt;sourcefile~hierarchyresources.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M561.38,-380.44C548.44,-380.44 534.69,-380.44 521.27,-380.44"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="521.62,-376.94 511.62,-380.44 521.62,-383.94 521.62,-376.94"/>
+</g>
+<!-- sourcefile~nodeid.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node19" class="node">
+<title>sourcefile~nodeid.f90</title>
+<g id="a_sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node19"><a xlink:href="../sourcefile/nodeid.f90.html" xlink:title="NodeId.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="262.29,-724.58 190.77,-724.58 190.77,-700.31 262.29,-700.31 262.29,-724.58"/>
+<text xml:space="preserve" text-anchor="middle" x="226.53" y="-708.84" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">NodeId.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~componentgraph.f90&#45;&gt;sourcefile~nodeid.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge14" class="edge">
+<title>sourcefile~componentgraph.f90&#45;&gt;sourcefile~nodeid.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M623.99,-393.06C618.78,-432.19 597.36,-552.33 525.81,-611.44 465.45,-661.31 420.95,-609.2 353.79,-649.44 332.7,-662.08 338.81,-678.69 317.79,-691.44 304.53,-699.49 288.45,-704.45 273.56,-707.51"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="273.19,-704.03 263.96,-709.24 274.42,-710.92 273.19,-704.03"/>
+</g>
+<!-- sourcefile~portbindingtable.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node21" class="node">
+<title>sourcefile~portbindingtable.f90</title>
+<g id="a_sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node21"><a xlink:href="../sourcefile/portbindingtable.f90.html" xlink:title="PortBindingTable.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="501.44,-350.58 378.17,-350.58 378.17,-326.31 501.44,-326.31 501.44,-350.58"/>
+<text xml:space="preserve" text-anchor="middle" x="439.8" y="-334.84" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">PortBindingTable.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~componentgraph.f90&#45;&gt;sourcefile~portbindingtable.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge16" class="edge">
+<title>sourcefile~componentgraph.f90&#45;&gt;sourcefile~portbindingtable.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M570.05,-367.84C550.33,-363.35 527.92,-358.26 507.36,-353.58"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="508.16,-350.17 497.64,-351.37 506.61,-357 508.16,-350.17"/>
+</g>
+<!-- sourcefile~portid.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node22" class="node">
+<title>sourcefile~portid.f90</title>
+<g id="a_sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node22"><a xlink:href="../sourcefile/portid.f90.html" xlink:title="PortId.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="472.19,-308.58 407.42,-308.58 407.42,-284.31 472.19,-284.31 472.19,-308.58"/>
+<text xml:space="preserve" text-anchor="middle" x="439.8" y="-292.84" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">PortId.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~componentgraph.f90&#45;&gt;sourcefile~portid.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge17" class="edge">
+<title>sourcefile~componentgraph.f90&#45;&gt;sourcefile~portid.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M609.43,-368.01C590.46,-353.84 557.44,-330.92 525.81,-317.44 512.59,-311.8 497.54,-307.47 483.82,-304.24"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="484.67,-300.84 474.15,-302.11 483.16,-307.68 484.67,-300.84"/>
+</g>
+<!-- sourcefile~portidnodeidmap.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node23" class="node">
+<title>sourcefile~portidnodeidmap.f90</title>
+<g id="a_sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node23"><a xlink:href="../sourcefile/portidnodeidmap.f90.html" xlink:title="PortIdNodeIdMap.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="502.19,-228.58 377.42,-228.58 377.42,-204.31 502.19,-204.31 502.19,-228.58"/>
+<text xml:space="preserve" text-anchor="middle" x="439.8" y="-212.84" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">PortIdNodeIdMap.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~componentgraph.f90&#45;&gt;sourcefile~portidnodeidmap.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge18" class="edge">
+<title>sourcefile~componentgraph.f90&#45;&gt;sourcefile~portidnodeidmap.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M619.94,-368.05C607.31,-341.07 573.63,-276.66 525.81,-242.44 520.95,-238.96 515.61,-235.94 510.05,-233.31"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="511.83,-230.27 501.25,-229.6 509.1,-236.71 511.83,-230.27"/>
+</g>
+<!-- sourcefile~portidstringmap.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node24" class="node">
+<title>sourcefile~portidstringmap.f90</title>
+<g id="a_sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node24"><a xlink:href="../sourcefile/portidstringmap.f90.html" xlink:title="PortIdStringMap.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="499.19,-186.58 380.42,-186.58 380.42,-162.31 499.19,-162.31 499.19,-186.58"/>
+<text xml:space="preserve" text-anchor="middle" x="439.8" y="-170.84" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">PortIdStringMap.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~componentgraph.f90&#45;&gt;sourcefile~portidstringmap.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge19" class="edge">
+<title>sourcefile~componentgraph.f90&#45;&gt;sourcefile~portidstringmap.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M622.57,-368.27C614.07,-335 585.78,-241.93 525.81,-195.44 521,-191.71 515.62,-188.64 509.97,-186.11"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="511.55,-182.97 500.96,-182.64 509.04,-189.5 511.55,-182.97"/>
+</g>
+<!-- sourcefile~stateitemkeyprefix.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node26" class="node">
+<title>sourcefile~stateitemkeyprefix.f90</title>
+<g id="a_sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node26"><a xlink:href="../sourcefile/stateitemkeyprefix.f90.html" xlink:title="StateItemKeyPrefix.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="506.69,-144.58 372.92,-144.58 372.92,-120.31 506.69,-120.31 506.69,-144.58"/>
+<text xml:space="preserve" text-anchor="middle" x="439.8" y="-128.84" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">StateItemKeyPrefix.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~componentgraph.f90&#45;&gt;sourcefile~stateitemkeyprefix.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge20" class="edge">
+<title>sourcefile~componentgraph.f90&#45;&gt;sourcefile~stateitemkeyprefix.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M623.81,-367.84C618.13,-329.31 595.61,-212.2 525.81,-153.44 523.11,-151.16 520.19,-149.13 517.13,-147.31"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="518.77,-144.22 508.26,-142.87 515.64,-150.48 518.77,-144.22"/>
+</g>
+<!-- sourcefile~stateitemmembermap.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node27" class="node">
+<title>sourcefile~stateitemmembermap.f90</title>
+<g id="a_sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node27"><a xlink:href="../sourcefile/stateitemmembermap.f90.html" xlink:title="StateItemMemberMap.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="516.06,-102.58 363.54,-102.58 363.54,-78.31 516.06,-78.31 516.06,-102.58"/>
+<text xml:space="preserve" text-anchor="middle" x="439.8" y="-86.84" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">StateItemMemberMap.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~componentgraph.f90&#45;&gt;sourcefile~stateitemmembermap.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge21" class="edge">
+<title>sourcefile~componentgraph.f90&#45;&gt;sourcefile~stateitemmembermap.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M624.78,-368.04C621.81,-325.34 606.03,-183.11 525.81,-111.44 524.87,-110.61 523.91,-109.8 522.92,-109.03"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="524.99,-106.2 514.69,-103.7 521.18,-112.07 524.99,-106.2"/>
+</g>
+<!-- sourcefile~mapl_throw.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node18" class="node">
+<title>sourcefile~mapl_throw.f90</title>
+<g id="a_sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node18"><a xlink:href="../sourcefile/mapl_throw.f90.html" xlink:title="MAPL_Throw.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="99.27,-268.58 0,-268.58 0,-244.31 99.27,-244.31 99.27,-268.58"/>
+<text xml:space="preserve" text-anchor="middle" x="49.63" y="-252.84" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">MAPL_Throw.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~errorhandling.f90&#45;&gt;sourcefile~mapl_throw.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge23" class="edge">
+<title>sourcefile~errorhandling.f90&#45;&gt;sourcefile~mapl_throw.f90</title>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M172.11,-256.44C152.79,-256.44 130.85,-256.44 110.99,-256.44"/>
+<polygon fill="#cbff00" stroke="#cbff00" points="111.08,-252.94 101.08,-256.44 111.08,-259.94 111.08,-252.94"/>
+</g>
+<!-- sourcefile~graphnode.f90&#45;&gt;sourcefile~nodeid.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge24" class="edge">
+<title>sourcefile~graphnode.f90&#45;&gt;sourcefile~nodeid.f90</title>
+<path fill="none" stroke="#00ff66" stroke-dasharray="5,2" d="M392.17,-712.44C357.02,-712.44 309.03,-712.44 273.93,-712.44"/>
+<polygon fill="#00ff66" stroke="#00ff66" points="274.07,-708.94 264.07,-712.44 274.07,-715.94 274.07,-708.94"/>
+</g>
+<!-- sourcefile~nodeidset.f90&#45;&gt;sourcefile~nodeid.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge25" class="edge">
+<title>sourcefile~nodeidset.f90&#45;&gt;sourcefile~nodeid.f90</title>
+<path fill="none" stroke="#0066ff" stroke-dasharray="5,2" d="M395.02,-679.14C359.58,-686.19 309.79,-696.09 273.71,-703.26"/>
+<polygon fill="#0066ff" stroke="#0066ff" points="273.13,-699.81 264,-705.19 274.49,-706.67 273.13,-699.81"/>
+</g>
+<!-- sourcefile~stateitemnode.f90&#45;&gt;sourcefile~errorhandling.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge30" class="edge">
+<title>sourcefile~stateitemnode.f90&#45;&gt;sourcefile~errorhandling.f90</title>
+<path fill="none" stroke="#cc00ff" stroke-dasharray="5,2" d="M382.84,-585.97C372,-582.71 361.6,-577.54 353.79,-569.44 299.56,-513.23 347.33,-469.74 317.79,-397.44 298.99,-351.43 265.03,-303.98 244.56,-277.53"/>
+<polygon fill="#cc00ff" stroke="#cc00ff" points="247.54,-275.67 238.61,-269.98 242.04,-280 247.54,-275.67"/>
+</g>
+<!-- sourcefile~basegraphnode.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node7" class="node">
+<title>sourcefile~basegraphnode.f90</title>
+<g id="a_sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node7"><a xlink:href="../sourcefile/basegraphnode.f90.html" xlink:title="BaseGraphNode.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="287.04,-430.58 166.02,-430.58 166.02,-406.31 287.04,-406.31 287.04,-430.58"/>
+<text xml:space="preserve" text-anchor="middle" x="226.53" y="-414.84" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">BaseGraphNode.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~stateitemnode.f90&#45;&gt;sourcefile~basegraphnode.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge26" class="edge">
+<title>sourcefile~stateitemnode.f90&#45;&gt;sourcefile~basegraphnode.f90</title>
+<path fill="none" stroke="#cc00ff" stroke-dasharray="5,2" d="M382.78,-585.45C372.08,-582.21 361.75,-577.18 353.79,-569.44 310.81,-527.64 361.05,-480.94 317.79,-439.44 312.17,-434.05 305.46,-429.95 298.26,-426.84"/>
+<polygon fill="#cc00ff" stroke="#cc00ff" points="299.45,-423.55 288.86,-423.47 297.09,-430.14 299.45,-423.55"/>
+</g>
+<!-- sourcefile~callbackinterfaceid.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node8" class="node">
+<title>sourcefile~callbackinterfaceid.f90</title>
+<g id="a_sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node8"><a xlink:href="../sourcefile/callbackinterfaceid.f90.html" xlink:title="CallbackInterfaceId.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="295.29,-682.58 157.77,-682.58 157.77,-658.31 295.29,-658.31 295.29,-682.58"/>
+<text xml:space="preserve" text-anchor="middle" x="226.53" y="-666.84" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">CallbackInterfaceId.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~stateitemnode.f90&#45;&gt;sourcefile~callbackinterfaceid.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge27" class="edge">
+<title>sourcefile~stateitemnode.f90&#45;&gt;sourcefile~callbackinterfaceid.f90</title>
+<path fill="none" stroke="#cc00ff" stroke-dasharray="5,2" d="M384.68,-603.03C374.08,-606.58 363.3,-611 353.79,-616.44 334.95,-627.21 336.99,-639.32 317.79,-649.44 314.09,-651.39 310.2,-653.17 306.21,-654.78"/>
+<polygon fill="#cc00ff" stroke="#cc00ff" points="305.09,-651.46 296.88,-658.15 307.48,-658.04 305.09,-651.46"/>
+</g>
+<!-- sourcefile~callbackmethodbinding.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node9" class="node">
+<title>sourcefile~callbackmethodbinding.f90</title>
+<g id="a_sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node9"><a xlink:href="../sourcefile/callbackmethodbinding.f90.html" xlink:title="CallbackMethodBinding.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="306.54,-640.58 146.52,-640.58 146.52,-616.31 306.54,-616.31 306.54,-640.58"/>
+<text xml:space="preserve" text-anchor="middle" x="226.53" y="-624.84" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">CallbackMethodBinding.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~stateitemnode.f90&#45;&gt;sourcefile~callbackmethodbinding.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge28" class="edge">
+<title>sourcefile~stateitemnode.f90&#45;&gt;sourcefile~callbackmethodbinding.f90</title>
+<path fill="none" stroke="#cc00ff" stroke-dasharray="5,2" d="M382.74,-600.52C360.05,-604.6 333.42,-609.39 308.68,-613.84"/>
+<polygon fill="#cc00ff" stroke="#cc00ff" points="308.19,-610.38 298.96,-615.59 309.43,-617.27 308.19,-610.38"/>
+</g>
+<!-- sourcefile~callbackmethodbindingmap.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node10" class="node">
+<title>sourcefile~callbackmethodbindingmap.f90</title>
+<g id="a_sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node10"><a xlink:href="../sourcefile/callbackmethodbindingmap.f90.html" xlink:title="CallbackMethodBindingMap.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="317.79,-598.58 135.27,-598.58 135.27,-574.31 317.79,-574.31 317.79,-598.58"/>
+<text xml:space="preserve" text-anchor="middle" x="226.53" y="-582.84" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">CallbackMethodBindingMap.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~stateitemnode.f90&#45;&gt;sourcefile~callbackmethodbindingmap.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge29" class="edge">
+<title>sourcefile~stateitemnode.f90&#45;&gt;sourcefile~callbackmethodbindingmap.f90</title>
+<path fill="none" stroke="#cc00ff" stroke-dasharray="5,2" d="M382.74,-589.38C366.34,-589.07 347.88,-588.72 329.56,-588.37"/>
+<polygon fill="#cc00ff" stroke="#cc00ff" points="329.77,-584.88 319.71,-588.19 329.64,-591.87 329.77,-584.88"/>
+</g>
+<!-- sourcefile~graphstateitem.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node14" class="node">
+<title>sourcefile~graphstateitem.f90</title>
+<g id="a_sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node14"><a xlink:href="../sourcefile/graphstateitem.f90.html" xlink:title="GraphStateItem.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="285.92,-556.58 167.15,-556.58 167.15,-532.31 285.92,-532.31 285.92,-556.58"/>
+<text xml:space="preserve" text-anchor="middle" x="226.53" y="-540.84" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">GraphStateItem.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~stateitemnode.f90&#45;&gt;sourcefile~graphstateitem.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge31" class="edge">
+<title>sourcefile~stateitemnode.f90&#45;&gt;sourcefile~graphstateitem.f90</title>
+<path fill="none" stroke="#cc00ff" stroke-dasharray="5,2" d="M382.74,-578.23C356.19,-572.45 324.24,-565.5 296.25,-559.4"/>
+<polygon fill="#cc00ff" stroke="#cc00ff" points="297.32,-556.05 286.81,-557.35 295.83,-562.89 297.32,-556.05"/>
+</g>
+<!-- sourcefile~stateitemnode.f90&#45;&gt;sourcefile~nodeid.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge32" class="edge">
+<title>sourcefile~stateitemnode.f90&#45;&gt;sourcefile~nodeid.f90</title>
+<path fill="none" stroke="#cc00ff" stroke-dasharray="5,2" d="M382.8,-600.36C372.34,-604.12 362.1,-609.3 353.79,-616.44 325.75,-640.54 346.63,-668.31 317.79,-691.44 305.27,-701.48 288.79,-706.89 273.35,-709.74"/>
+<polygon fill="#cc00ff" stroke="#cc00ff" points="273.22,-706.22 263.86,-711.18 274.27,-713.15 273.22,-706.22"/>
+</g>
+<!-- sourcefile~noderevision.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node20" class="node">
+<title>sourcefile~noderevision.f90</title>
+<g id="a_sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node20"><a xlink:href="../sourcefile/noderevision.f90.html" xlink:title="NodeRevision.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="279.54,-514.58 173.52,-514.58 173.52,-490.31 279.54,-490.31 279.54,-514.58"/>
+<text xml:space="preserve" text-anchor="middle" x="226.53" y="-498.84" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">NodeRevision.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~stateitemnode.f90&#45;&gt;sourcefile~noderevision.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge33" class="edge">
+<title>sourcefile~stateitemnode.f90&#45;&gt;sourcefile~noderevision.f90</title>
+<path fill="none" stroke="#cc00ff" stroke-dasharray="5,2" d="M382.64,-582.19C372.53,-579.17 362.47,-575.06 353.79,-569.44 332,-555.33 339.68,-537.4 317.79,-523.44 309.51,-518.16 300.05,-514.21 290.44,-511.24"/>
+<polygon fill="#cc00ff" stroke="#cc00ff" points="291.61,-507.93 281.04,-508.7 289.78,-514.69 291.61,-507.93"/>
+</g>
+<!-- sourcefile~stateitemdescriptor.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node25" class="node">
+<title>sourcefile~stateitemdescriptor.f90</title>
+<g id="a_sourcefile~~stateitemnodewalk.f90~~EfferentGraph_node25"><a xlink:href="../sourcefile/stateitemdescriptor.f90.html" xlink:title="StateItemDescriptor.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="296.42,-472.58 156.64,-472.58 156.64,-448.31 296.42,-448.31 296.42,-472.58"/>
+<text xml:space="preserve" text-anchor="middle" x="226.53" y="-456.84" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">StateItemDescriptor.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~stateitemnode.f90&#45;&gt;sourcefile~stateitemdescriptor.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~EfferentGraph_edge34" class="edge">
+<title>sourcefile~stateitemnode.f90&#45;&gt;sourcefile~stateitemdescriptor.f90</title>
+<path fill="none" stroke="#cc00ff" stroke-dasharray="5,2" d="M382.58,-584.44C372.14,-581.25 361.96,-576.5 353.79,-569.44 321.81,-541.82 349.96,-508.84 317.79,-481.44 314.54,-478.67 310.99,-476.25 307.24,-474.13"/>
+<polygon fill="#cc00ff" stroke="#cc00ff" points="308.81,-471 298.28,-469.87 305.8,-477.32 308.81,-471"/>
+</g>
+</g>
+</svg>
+</div>                <script>
+                  var pansourcefilestateitemnodewalkf90EfferentGraph = svgPanZoom('#sourcefilestateitemnodewalkf90EfferentGraph',
+                    {zoomEnabled: true, controlIconsEnabled: true, fit: true, center: true,}
+                  );
+                </script>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#EfferentGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="EfferentGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="200pt" height="32pt"
+ viewBox="0.00 0.00 200.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 195.52,-28.27 195.52,4 -4,4"/>
+<!-- Source File -->
+<g id="node1" class="node">
+<title>Source File</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="69.27,-24.27 0,-24.27 0,0 69.27,0 69.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="34.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Source File</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node2" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="191.52,-24.27 87.75,-24.27 87.75,0 191.52,0 191.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="139.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a file to a file which it depends on. A file
+is dependent upon another if the latter must be compiled before the former
+can be.
+</p>
+ Where possible, edges connecting nodes are
+given different colours to make them easier to distinguish in
+large graphs.</div>
+            </div>
+          </div>
+        </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Files dependent on this one</h3>
+          </div>
+          <div class="card-body">
+            <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: sourcefile~~stateitemnodewalk.f90~~AfferentGraph Pages: 1 -->
+<svg id="sourcefilestateitemnodewalkf90AfferentGraph" width="441pt" height="158pt"
+ viewBox="0.00 0.00 441.00 158.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="sourcefile~~stateitemnodewalk.f90~~AfferentGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 154.27)">
+<title>sourcefile~~stateitemnodewalk.f90~~AfferentGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-154.27 436.54,-154.27 436.54,4 -4,4"/>
+<!-- sourcefile~stateitemnodewalk.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~AfferentGraph_node1" class="node">
+<title>sourcefile~stateitemnodewalk.f90</title>
+<polygon fill="none" stroke="black" points="139.02,-87.27 0,-87.27 0,-63 139.02,-63 139.02,-87.27"/>
+<text xml:space="preserve" text-anchor="middle" x="69.51" y="-71.54" font-family="Helvetica,sans-Serif" font-size="10.50">StateItemNodeWalk.F90</text>
+</g>
+<!-- sourcefile~graphbuilder_expressionresolution_smod.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~AfferentGraph_node2" class="node">
+<title>sourcefile~graphbuilder_expressionresolution_smod.f90</title>
+<g id="a_sourcefile~~stateitemnodewalk.f90~~AfferentGraph_node2"><a xlink:href="../sourcefile/graphbuilder_expressionresolution_smod.f90.html" xlink:title="GraphBuilder_ExpressionResolution_smod.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="432.54,-150.27 175.02,-150.27 175.02,-126 432.54,-126 432.54,-150.27"/>
+<text xml:space="preserve" text-anchor="middle" x="303.78" y="-134.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">GraphBuilder_ExpressionResolution_smod.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~graphbuilder_expressionresolution_smod.f90&#45;&gt;sourcefile~stateitemnodewalk.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~AfferentGraph_edge1" class="edge">
+<title>sourcefile~graphbuilder_expressionresolution_smod.f90&#45;&gt;sourcefile~stateitemnodewalk.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M210.82,-125.51C198.69,-123.12 186.49,-120.34 175.02,-117.14 151.98,-110.7 127.09,-100.82 107.38,-92.26"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="108.96,-89.13 98.4,-88.28 106.13,-95.53 108.96,-89.13"/>
+</g>
+<!-- sourcefile~graphbuilder_freeze_smod.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~AfferentGraph_node3" class="node">
+<title>sourcefile~graphbuilder_freeze_smod.f90</title>
+<g id="a_sourcefile~~stateitemnodewalk.f90~~AfferentGraph_node3"><a xlink:href="../sourcefile/graphbuilder_freeze_smod.f90.html" xlink:title="GraphBuilder_Freeze_smod.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="393.54,-108.27 214.02,-108.27 214.02,-84 393.54,-84 393.54,-108.27"/>
+<text xml:space="preserve" text-anchor="middle" x="303.78" y="-92.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">GraphBuilder_Freeze_smod.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~graphbuilder_freeze_smod.f90&#45;&gt;sourcefile~stateitemnodewalk.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~AfferentGraph_edge2" class="edge">
+<title>sourcefile~graphbuilder_freeze_smod.f90&#45;&gt;sourcefile~stateitemnodewalk.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M213.64,-88.08C192.91,-86.2 170.95,-84.22 150.63,-82.38"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="150.99,-78.9 140.71,-81.48 150.36,-85.87 150.99,-78.9"/>
+</g>
+<!-- sourcefile~graphbuilder_geometry_smod.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~AfferentGraph_node4" class="node">
+<title>sourcefile~graphbuilder_geometry_smod.f90</title>
+<g id="a_sourcefile~~stateitemnodewalk.f90~~AfferentGraph_node4"><a xlink:href="../sourcefile/graphbuilder_geometry_smod.f90.html" xlink:title="GraphBuilder_Geometry_smod.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="402.91,-66.27 204.64,-66.27 204.64,-42 402.91,-42 402.91,-66.27"/>
+<text xml:space="preserve" text-anchor="middle" x="303.78" y="-50.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">GraphBuilder_Geometry_smod.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~graphbuilder_geometry_smod.f90&#45;&gt;sourcefile~stateitemnodewalk.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~AfferentGraph_edge3" class="edge">
+<title>sourcefile~graphbuilder_geometry_smod.f90&#45;&gt;sourcefile~stateitemnodewalk.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M204.28,-63.04C186.32,-64.66 167.8,-66.34 150.46,-67.91"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="150.41,-64.4 140.77,-68.78 151.05,-71.37 150.41,-64.4"/>
+</g>
+<!-- sourcefile~graphbuilder_lifecyclehooks_smod.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~AfferentGraph_node5" class="node">
+<title>sourcefile~graphbuilder_lifecyclehooks_smod.f90</title>
+<g id="a_sourcefile~~stateitemnodewalk.f90~~AfferentGraph_node5"><a xlink:href="../sourcefile/graphbuilder_lifecyclehooks_smod.f90.html" xlink:title="GraphBuilder_LifecycleHooks_smod.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="416.41,-24.27 191.14,-24.27 191.14,0 416.41,0 416.41,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="303.78" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">GraphBuilder_LifecycleHooks_smod.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~graphbuilder_lifecyclehooks_smod.f90&#45;&gt;sourcefile~stateitemnodewalk.f90 -->
+<g id="sourcefile~~stateitemnodewalk.f90~~AfferentGraph_edge4" class="edge">
+<title>sourcefile~graphbuilder_lifecyclehooks_smod.f90&#45;&gt;sourcefile~stateitemnodewalk.f90</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M210.82,-24.76C198.69,-27.15 186.49,-29.93 175.02,-33.13 151.98,-39.57 127.09,-49.45 107.38,-58.01"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="106.13,-54.74 98.4,-61.99 108.96,-61.14 106.13,-54.74"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#AfferentGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="AfferentGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="200pt" height="32pt"
+ viewBox="0.00 0.00 200.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 195.52,-28.27 195.52,4 -4,4"/>
+<!-- Source File -->
+<g id="node1" class="node">
+<title>Source File</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="69.27,-24.27 0,-24.27 0,0 69.27,0 69.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="34.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Source File</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node2" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="191.52,-24.27 87.75,-24.27 87.75,0 191.52,0 191.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="139.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a file to a file which it depends on. A file
+is dependent upon another if the latter must be compiled before the former
+can be.
+</p>
+ Where possible, edges connecting nodes are
+given different colours to make them easier to distinguish in
+large graphs.</div>
+            </div>
+          </div>
+        </div>
+          </div>
+        </div>
+<br>
+      <section>
+        <h2><span class="anchor" id="src"></span>Source Code</h2>
+        <div class="hl codehilite"><pre><span></span><a id="ln-1" name="ln-1" href="#ln-1"></a><span class="cp">#include "MAPL.h"</span>
+<a id="ln-2" name="ln-2" href="#ln-2"></a>
+<a id="ln-3" name="ln-3" href="#ln-3"></a><span class="c">! Visit each StateItemNode a ComponentGraph itself registered. Depends only</span>
+<a id="ln-4" name="ln-4" href="#ln-4"></a><span class="c">! on graph-layer modules, never on OuterMetaComponent or StateRegistry.</span>
+<a id="ln-5" name="ln-5" href="#ln-5"></a><span class="k">module </span><span class="n">mapl_StateItemNodeWalk_mod</span>
+<a id="ln-6" name="ln-6" href="#ln-6"></a><span class="w">   </span><span class="k">use </span><span class="n">mapl_ComponentGraph_mod</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">ComponentGraph</span>
+<a id="ln-7" name="ln-7" href="#ln-7"></a><span class="w">   </span><span class="k">use </span><span class="n">mapl_GraphNode_mod</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">GraphNode</span>
+<a id="ln-8" name="ln-8" href="#ln-8"></a><span class="w">   </span><span class="k">use </span><span class="n">mapl_StateItemNode_mod</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">StateItemNode</span>
+<a id="ln-9" name="ln-9" href="#ln-9"></a><span class="w">   </span><span class="k">use </span><span class="n">mapl_NodeIdSet_mod</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">NodeIdSet</span><span class="p">,</span><span class="w"> </span><span class="n">NodeIdSetIterator</span><span class="p">,</span><span class="w"> </span><span class="n">operator</span><span class="p">(</span><span class="o">/=</span><span class="p">)</span>
+<a id="ln-10" name="ln-10" href="#ln-10"></a><span class="w">   </span><span class="k">use </span><span class="n">mapl_ErrorHandling_mod</span>
+<a id="ln-11" name="ln-11" href="#ln-11"></a><span class="w">   </span><span class="k">implicit none</span><span class="p">(</span><span class="k">type</span><span class="p">,</span><span class="w"> </span><span class="k">external</span><span class="p">)</span>
+<a id="ln-12" name="ln-12" href="#ln-12"></a><span class="w">   </span><span class="k">private</span>
+<a id="ln-13" name="ln-13" href="#ln-13"></a>
+<a id="ln-14" name="ln-14" href="#ln-14"></a><span class="k">   public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">I_state_item_node_op</span>
+<a id="ln-15" name="ln-15" href="#ln-15"></a><span class="w">   </span><span class="k">public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">for_each_state_item_node</span>
+<a id="ln-16" name="ln-16" href="#ln-16"></a>
+<a id="ln-17" name="ln-17" href="#ln-17"></a><span class="w">   </span><span class="c">! Per-node callback for for_each_state_item_node(). Callers pass an</span>
+<a id="ln-18" name="ln-18" href="#ln-18"></a><span class="w">   </span><span class="c">! internal procedure that host-associates its context.</span>
+<a id="ln-19" name="ln-19" href="#ln-19"></a><span class="w">   </span><span class="k">abstract interface</span>
+<a id="ln-20" name="ln-20" href="#ln-20"></a><span class="k">      subroutine </span><span class="n">I_state_item_node_op</span><span class="p">(</span><span class="n">node</span><span class="p">,</span><span class="w"> </span><span class="n">rc</span><span class="p">)</span>
+<a id="ln-21" name="ln-21" href="#ln-21"></a><span class="w">         </span><span class="k">import </span><span class="n">StateItemNode</span>
+<a id="ln-22" name="ln-22" href="#ln-22"></a><span class="w">         </span><span class="k">class</span><span class="p">(</span><span class="n">StateItemNode</span><span class="p">),</span><span class="w"> </span><span class="k">target</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">node</span>
+<a id="ln-23" name="ln-23" href="#ln-23"></a><span class="w">         </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">optional</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">rc</span>
+<a id="ln-24" name="ln-24" href="#ln-24"></a><span class="w">      </span><span class="k">end subroutine </span><span class="n">I_state_item_node_op</span>
+<a id="ln-25" name="ln-25" href="#ln-25"></a><span class="w">   </span><span class="k">end interface</span>
+<a id="ln-26" name="ln-26" href="#ln-26"></a>
+<a id="ln-27" name="ln-27" href="#ln-27"></a><span class="k">contains</span>
+<a id="ln-28" name="ln-28" href="#ln-28"></a>
+<a id="ln-29" name="ln-29" href="#ln-29"></a><span class="w">   </span><span class="c">! Calls op once per StateItemNode among graph%get_node_ids() (this</span>
+<a id="ln-30" name="ln-30" href="#ln-30"></a><span class="w">   </span><span class="c">! instance's own nodes, in NodeIdSet order, not the hierarchy's), silently</span>
+<a id="ln-31" name="ln-31" href="#ln-31"></a><span class="w">   </span><span class="c">! skipping an id with no node or a node of another class. A failing op</span>
+<a id="ln-32" name="ln-32" href="#ln-32"></a><span class="w">   </span><span class="c">! stops the walk and its status is returned; an op that must not stop it</span>
+<a id="ln-33" name="ln-33" href="#ln-33"></a><span class="w">   </span><span class="c">! reports success itself.</span>
+<a id="ln-34" name="ln-34" href="#ln-34"></a><span class="w">   </span><span class="k">subroutine </span><span class="n">for_each_state_item_node</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span><span class="w"> </span><span class="n">op</span><span class="p">,</span><span class="w"> </span><span class="n">rc</span><span class="p">)</span>
+<a id="ln-35" name="ln-35" href="#ln-35"></a><span class="w">      </span><span class="k">class</span><span class="p">(</span><span class="n">ComponentGraph</span><span class="p">),</span><span class="w"> </span><span class="k">target</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">graph</span>
+<a id="ln-36" name="ln-36" href="#ln-36"></a><span class="w">      </span><span class="k">procedure</span><span class="p">(</span><span class="n">I_state_item_node_op</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">op</span>
+<a id="ln-37" name="ln-37" href="#ln-37"></a><span class="w">      </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">optional</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">rc</span>
+<a id="ln-38" name="ln-38" href="#ln-38"></a>
+<a id="ln-39" name="ln-39" href="#ln-39"></a><span class="w">      </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">status</span>
+<a id="ln-40" name="ln-40" href="#ln-40"></a><span class="w">      </span><span class="k">type</span><span class="p">(</span><span class="n">NodeIdSet</span><span class="p">),</span><span class="w"> </span><span class="k">target</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">node_ids</span>
+<a id="ln-41" name="ln-41" href="#ln-41"></a><span class="w">      </span><span class="k">type</span><span class="p">(</span><span class="n">NodeIdSetIterator</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iter</span>
+<a id="ln-42" name="ln-42" href="#ln-42"></a><span class="w">      </span><span class="k">class</span><span class="p">(</span><span class="n">GraphNode</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">node</span>
+<a id="ln-43" name="ln-43" href="#ln-43"></a>
+<a id="ln-44" name="ln-44" href="#ln-44"></a><span class="w">      </span><span class="n">node_ids</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">graph</span><span class="p">%</span><span class="n">get_node_ids</span><span class="p">()</span>
+<a id="ln-45" name="ln-45" href="#ln-45"></a><span class="w">      </span><span class="k">associate</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">node_ids</span><span class="p">%</span><span class="n">ftn_end</span><span class="p">())</span>
+<a id="ln-46" name="ln-46" href="#ln-46"></a><span class="w">         </span><span class="n">iter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">node_ids</span><span class="p">%</span><span class="n">ftn_begin</span><span class="p">()</span>
+<a id="ln-47" name="ln-47" href="#ln-47"></a><span class="w">         </span><span class="k">do while</span><span class="w"> </span><span class="p">(</span><span class="n">iter</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="n">e</span><span class="p">)</span>
+<a id="ln-48" name="ln-48" href="#ln-48"></a><span class="w">            </span><span class="k">call </span><span class="n">iter</span><span class="p">%</span><span class="n">next</span><span class="p">()</span>
+<a id="ln-49" name="ln-49" href="#ln-49"></a><span class="w">            </span><span class="n">node</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">graph</span><span class="p">%</span><span class="n">get_node</span><span class="p">(</span><span class="n">iter</span><span class="p">%</span><span class="n">of</span><span class="p">())</span>
+<a id="ln-50" name="ln-50" href="#ln-50"></a><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">associated</span><span class="p">(</span><span class="n">node</span><span class="p">))</span><span class="w"> </span><span class="k">cycle</span>
+<a id="ln-51" name="ln-51" href="#ln-51"></a><span class="k">            select type</span><span class="w"> </span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+<a id="ln-52" name="ln-52" href="#ln-52"></a><span class="w">            </span><span class="k">class is</span><span class="w"> </span><span class="p">(</span><span class="n">StateItemNode</span><span class="p">)</span>
+<a id="ln-53" name="ln-53" href="#ln-53"></a><span class="w">               </span><span class="k">call </span><span class="n">op</span><span class="p">(</span><span class="n">node</span><span class="p">,</span><span class="w"> </span><span class="err">_</span><span class="n">RC</span><span class="p">)</span>
+<a id="ln-54" name="ln-54" href="#ln-54"></a><span class="w">            </span><span class="k">class </span><span class="n">default</span>
+<a id="ln-55" name="ln-55" href="#ln-55"></a><span class="w">               </span><span class="k">cycle</span>
+<a id="ln-56" name="ln-56" href="#ln-56"></a><span class="k">            end select</span>
+<a id="ln-57" name="ln-57" href="#ln-57"></a><span class="k">         end do</span>
+<a id="ln-58" name="ln-58" href="#ln-58"></a><span class="k">      end associate</span>
+<a id="ln-59" name="ln-59" href="#ln-59"></a>
+<a id="ln-60" name="ln-60" href="#ln-60"></a><span class="k">      </span><span class="err">_</span><span class="n">RETURN</span><span class="p">(</span><span class="err">_</span><span class="n">SUCCESS</span><span class="p">)</span>
+<a id="ln-61" name="ln-61" href="#ln-61"></a><span class="w">   </span><span class="k">end subroutine </span><span class="n">for_each_state_item_node</span>
+<a id="ln-62" name="ln-62" href="#ln-62"></a>
+<a id="ln-63" name="ln-63" href="#ln-63"></a><span class="k">end module </span><span class="n">mapl_StateItemNodeWalk_mod</span>
+</pre></div>
+
+      </section>
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              MAPL
+ was developed by The MAPL Developers<br>              &copy; 2026 
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+ on 2026-12-11T16:14:45.217194+0000             </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

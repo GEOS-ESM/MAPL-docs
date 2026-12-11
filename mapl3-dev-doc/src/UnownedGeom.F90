@@ -3,15 +3,14 @@
 ! ESMF frees a bundle's own geom wrapper when the bundle empties; return the
 ! factory geom (same id and grid), else a fresh wrapper.
 module mapl_UnownedGeom_mod
-   use mapl_GeomId_mod, only: GeomId
-   use mapl_GeomUtilities_mod, only: GeomGetId
-   use mapl_MaplGeom_mod, only: MaplGeom
-   use mapl_GeomManager_mod, only: GeomManager, get_geom_manager
+   use mapl_geom_api, only: mapl_GeomGetId, mapl_GeomId, mapl_GeomManager, &
+        mapl_get_geom_manager, mapl_MaplGeom
    use esmf, only: ESMF_Geom, ESMF_GeomGet, ESMF_GeomCreate, ESMF_Grid, &
         ESMF_Mesh, ESMF_GeomType_Flag, ESMF_GEOMTYPE_GRID, &
         ESMF_GEOMTYPE_MESH, ESMF_GridMatch, ESMF_GridMatch_Flag, &
         ESMF_GRIDMATCH_EXACT, operator(==), operator(>=)
    use mapl_ErrorHandling_mod
+   use pflogger, only: logging, Logger
    implicit none(type, external)
    private
 
@@ -29,13 +28,19 @@ contains
       type(ESMF_Grid) :: grid
       type(ESMF_Mesh) :: mesh
       logical :: found
+      class(Logger), pointer :: lgr
 
       call ESMF_GeomGet(geom, geomtype=geomtype, _RC)
       if (geomtype == ESMF_GEOMTYPE_GRID) then
          call ESMF_GeomGet(geom, grid=grid, _RC)
          call find_factory_geom(geom, grid, unowned, found, _RC)
          _RETURN_IF(found)
-         ! Not address-stable: a later set of this geom reallocates members.
+         ! No factory geom to fall back to: the returned wrapper is not
+         ! stable, so a later MAPL_FieldBundleSet(geom=) using it will
+         ! still force a reallocation of the bundle's members.
+         lgr => logging%get_logger('mapl.generic')
+         call lgr%warning('get_unowned_geom: no factory geom found for this ' // &
+              'grid; returning a fresh geom wrapper with no address stability guarantee')
          unowned = ESMF_GeomCreate(grid=grid, _RC)
       else if (geomtype == ESMF_GEOMTYPE_MESH) then
          call ESMF_GeomGet(geom, mesh=mesh, _RC)
@@ -57,19 +62,19 @@ contains
       integer, optional, intent(out) :: rc
 
       integer :: status
-      type(GeomId) :: id
+      type(mapl_GeomId) :: id
       logical :: has_id
-      type(GeomManager), pointer :: geom_mgr
-      type(MaplGeom), pointer :: mapl_geom
+      type(mapl_GeomManager), pointer :: geom_mgr
+      type(mapl_MaplGeom), pointer :: mapl_geom
       type(ESMF_Geom) :: candidate
       type(ESMF_GeomType_Flag) :: geomtype
       type(ESMF_Grid) :: candidate_grid
       type(ESMF_GridMatch_Flag) :: match
 
       found = .false.
-      id = GeomGetId(geom, isPresent=has_id, _RC)
+      id = mapl_GeomGetId(geom, isPresent=has_id, _RC)
       _RETURN_UNLESS(has_id)
-      geom_mgr => get_geom_manager()
+      geom_mgr => mapl_get_geom_manager()
       _RETURN_UNLESS(geom_mgr%has_mapl_geom(id))
 
       mapl_geom => geom_mgr%get_mapl_geom(id, _RC)
