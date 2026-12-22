@@ -94,7 +94,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title=" 0.0% of total for procedures.">34 statements</a>
+                 title=" 0.0% of total for procedures.">36 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -180,7 +180,7 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-payload~47"></span>
+              <span class="anchor" id="variable-payload~23"></span>
               type(<a href='../type/graphstateitem.html'>GraphStateItem</a>),
             </td>
 <td>intent(in)</td>
@@ -1291,6 +1291,7 @@ large graphs.</div>
 <span class="w">      </span><span class="k">type</span><span class="p">(</span><span class="n">ESMF_FieldBundle</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">bundle</span>
 <span class="w">      </span><span class="k">type</span><span class="p">(</span><span class="n">ESMF_Info</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">info</span>
 <span class="w">      </span><span class="k">type</span><span class="p">(</span><span class="n">MAPL_StateItemAllocation</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">alloc_status</span>
+<span class="w">      </span><span class="k">type</span><span class="p">(</span><span class="n">MAPL_FieldBundleType_Flag</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">bundle_type</span>
 <span class="w">      </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">alias_id</span>
 
 <span class="w">      </span><span class="n">payload_is_created</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
@@ -1314,12 +1315,18 @@ large graphs.</div>
 <span class="w">         </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
 <span class="k">         if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">ESMF_InfoIsPresent</span><span class="p">(</span><span class="n">info</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
 <span class="w">              </span><span class="n">key</span><span class="o">=</span><span class="n">INFO_INTERNAL_NAMESPACE</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">KEY_ALLOCATION_STATUS</span><span class="p">))</span><span class="w"> </span><span class="k">return</span>
-<span class="k">         call </span><span class="n">MAPL_FieldBundleGet</span><span class="p">(</span><span class="n">bundle</span><span class="p">,</span><span class="w"> </span><span class="n">allocation_status</span><span class="o">=</span><span class="n">alloc_status</span><span class="p">,</span><span class="w"> </span><span class="n">rc</span><span class="o">=</span><span class="n">status</span><span class="p">)</span>
+<span class="k">         call </span><span class="n">MAPL_FieldBundleGet</span><span class="p">(</span><span class="n">bundle</span><span class="p">,</span><span class="w"> </span><span class="n">allocation_status</span><span class="o">=</span><span class="n">alloc_status</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">              </span><span class="n">fieldBundleType</span><span class="o">=</span><span class="n">bundle_type</span><span class="p">,</span><span class="w"> </span><span class="n">rc</span><span class="o">=</span><span class="n">status</span><span class="p">)</span>
 <span class="w">         </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+<span class="w">         </span><span class="c">! A SERVICE bundle is ACTIVE from advertise but is never completed.</span>
+<span class="w">         </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">bundle_type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">MAPL_FIELDBUNDLETYPE_SERVICE</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
 <span class="k">      else</span>
 <span class="k">         return</span>
 <span class="k">      end if</span>
-<span class="k">      </span><span class="n">payload_is_created</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">alloc_status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">MAPL_STATEITEM_ALLOCATION_CREATED</span><span class="p">)</span>
+<span class="w">      </span><span class="c">! ACTIVE (a connection wants the item) is still not yet realized.</span>
+<span class="w">      </span><span class="n">payload_is_created</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">           </span><span class="p">(</span><span class="n">alloc_status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">MAPL_STATEITEM_ALLOCATION_CREATED</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">alloc_status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">MAPL_STATEITEM_ALLOCATION_ACTIVE</span><span class="p">)</span>
 <span class="w">   </span><span class="k">end function </span><span class="n">payload_is_created</span>
 </pre></div>
 
@@ -1344,7 +1351,7 @@ large graphs.</div>
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-21T20:38:50.667471+0000             </p>
+ on 2026-12-22T14:18:51.417991+0000             </p>
           </div>
         </div>
         <br>
