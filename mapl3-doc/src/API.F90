@@ -1,32 +1,100 @@
-! Call a plain Python function from Fortran.
-!
-!    type(MAPL_PythonArgs) :: args
-!    call MAPL_PythonAddArg(args, 'u', u, rc=status)
-!    call MAPL_PythonAddArg(args, 'dtdt', dtdt, rc=status)
-!    call MAPL_PythonCall('pyMLINC.core', 'run', args, comm=comm, rc=status)
-!
-! MAPL_PythonClearArgs(args) removes all arguments so args can be reused.
-!
-! Arrays are shared with Python (no copy) and must stay allocated, at the same
-! address, until the last MAPL_PythonCall that uses args. Scalars and strings
-! are copied when added. With device='gpu', arrays are copied to the GPU
-! (cupy) for the call and the writable ones copied back.
+! Public Export umbrella for the MAPL.mp_utils layer.
+! Re-exports only the symbols that are part of MAPL's public API
+! (i.e., entities carrying the MAPL_ prefix).
+! This is what mapl/MAPL.F90 imports from.
+module mapl_mp_utils_api
+   use mapl_ArrayReductions_mod, only: MAPL_AreaMean => AreaMean
+   use mapl_ArrayReductions_mod, only: MAPL_MaxMin => MaxMin
 
-module mapl_PythonCall_api
+   ! Import all PackedTime functions (both prefixed and unprefixed)
+   use mapl_PackedTime_mod, only: MAPL_PackedDateCreate => PackedDateCreate
+   use mapl_PackedTime_mod, only: MAPL_PackedTimeCreate => PackedTimeCreate
+   use mapl_PackedTime_mod, only: MAPL_PackedDateTimeCreate => PackedDateTimeCreate
+   use mapl_PackedTime_mod, only: MAPL_ESMFTimeFromPacked => ESMFTimeFromPacked
+   use mapl_PackedTime_mod, only: MAPL_UnpackDate => UnpackDate
+   use mapl_PackedTime_mod, only: MAPL_UnpackTime => UnpackTime
+   use mapl_PackedTime_mod, only: MAPL_UnpackDateTime => UnpackDateTime
 
-   use mapl_PythonCall_mod, only: MAPL_PythonArgs => PythonArgs
-   use mapl_PythonCall_mod, only: MAPL_PythonAddArg => PythonAddArg
-   use mapl_PythonCall_mod, only: MAPL_PythonClearArgs => PythonClearArgs
-   use mapl_PythonCall_mod, only: MAPL_PythonCall => PythonCall
-   use mapl_PythonCall_mod, only: MAPL_PythonCheck => PythonCheck
+   use mapl_StringTemplate_mod, only: mapl_StrTemplate => StrTemplate
+   use mapl_StringTemplate_mod, only: mapl_fill_grads_template => fill_grads_template
+   use mapl_StringTemplate_mod, only: mapl_fill_grads_template_esmf => fill_grads_template_esmf
+
+   use mapl_Shmem_mod, only: MAPL_GetNodeInfo => GetNodeInfo
+   use mapl_Shmem_mod, only: MAPL_CoresPerNodeGet => CoresPerNodeGet
+   use mapl_Shmem_mod, only: MAPL_InitializeShmem => InitializeShmem
+   use mapl_Shmem_mod, only: MAPL_FinalizeShmem => FinalizeShmem
+   use mapl_Shmem_mod, only: MAPL_AllocNodeArray => AllocNodeArray
+   use mapl_Shmem_mod, only: MAPL_DeAllocNodeArray => DeAllocNodeArray
+   use mapl_Shmem_mod, only: MAPL_ShmemAmOnFirstNode => ShmemAmOnFirstNode
+   use mapl_Shmem_mod, only: MAPL_SyncSharedMemory => SyncSharedMemory
+   use mapl_Shmem_mod, only: MAPL_BroadcastToNodes => BroadcastToNodes
+   use mapl_Shmem_mod, only: MAPL_AllocateShared => AllocateShared
+   use mapl_Shmem_mod, only: mapl_GetSharedMemory => GetSharedMemory
+   use mapl_Shmem_mod, only: mapl_ReleaseSharedMemory => ReleaseSharedMemory
+   use mapl_Shmem_mod, only: MAPL_GetNewRank => GetNewRank
+   use mapl_Shmem_mod, only: MAPL_NodeComm
+   use mapl_Shmem_mod, only: MAPL_NodeRootsComm
+   use mapl_Shmem_mod, only: MAPL_MyNodeNum
+   use mapl_Shmem_mod, only: MAPL_AmNodeRoot
+   use mapl_Shmem_mod, only: MAPL_ShmInitialized
+
+   use mapl_LoadBalancer_mod, only: MAPL_LoadBalancerRun => LoadBalancerRun
+   use mapl_LoadBalancer_mod, only: MAPL_LoadBalancerCreate => LoadBalancerCreate
+   use mapl_LoadBalancer_mod, only: MAPL_LoadBalancerDestroy => LoadBalancerDestroy
+   use mapl_LoadBalancer_mod, only: MAPL_LoadBalancerGet => LoadBalancerGet
+   use mapl_LoadBalancer_mod, only: MAPL_LOADBALANCER_DISTRIBUTE => LOADBALANCER_DISTRIBUTE
+   use mapl_LoadBalancer_mod, only: MAPL_LOADBALANCER_RETRIEVE => LOADBALANCER_RETRIEVE
 
    implicit none
    private
 
-   public :: MAPL_PythonArgs
-   public :: MAPL_PythonAddArg
-   public :: MAPL_PythonClearArgs
-   public :: MAPL_PythonCall
-   public :: MAPL_PythonCheck
+   ! Statistics
+   public :: MAPL_MaxMin
+   public :: MAPL_AreaMean
 
-end module mapl_PythonCall_api
+   ! Time packing
+   public :: MAPL_UnpackTime
+   public :: MAPL_UnpackDate
+   public :: MAPL_UnpackDateTime
+
+   ! PackedTime functions with MAPL_ prefix
+   public :: MAPL_PackedDateCreate
+   public :: MAPL_PackedTimeCreate
+   public :: MAPL_PackedDateTimeCreate
+   public :: MAPL_ESMFTimeFromPacked
+
+   public :: mapl_StrTemplate
+
+   public :: mapl_fill_grads_template
+   public :: mapl_fill_grads_template_esmf
+
+   public :: MAPL_GetNodeInfo
+   public :: MAPL_CoresPerNodeGet
+   public :: MAPL_InitializeShmem
+   public :: MAPL_FinalizeShmem
+
+   public :: MAPL_AllocNodeArray
+   public :: MAPL_DeAllocNodeArray
+   public :: MAPL_ShmemAmOnFirstNode
+   public :: MAPL_SyncSharedMemory
+   public :: MAPL_BroadcastToNodes
+
+   public :: MAPL_AllocateShared
+   public :: MAPL_GetSharedMemory
+   public :: MAPL_ReleaseSharedMemory
+
+   public :: MAPL_GetNewRank
+   public :: MAPL_NodeComm
+   public :: MAPL_NodeRootsComm
+   public :: MAPL_MyNodeNum
+   public :: MAPL_AmNodeRoot
+   public :: MAPL_ShmInitialized
+
+   public :: MAPL_LoadBalancerRun
+   public :: MAPL_LoadBalancerCreate
+   public :: MAPL_LoadBalancerDestroy
+   public :: MAPL_LoadBalancerGet
+   public :: MAPL_LOADBALANCER_DISTRIBUTE
+   public :: MAPL_LOADBALANCER_RETRIEVE
+
+end module mapl_mp_utils_api
