@@ -1,35 +1,32 @@
-! Export umbrella for the MAPL infrastructure/vertical/vertical_grid layer.
-! Public API exposed to external consumers.
-module mapl_vertical_grid_api
+! Call a plain Python function from Fortran.
+!
+!    type(MAPL_PythonArgs) :: args
+!    call MAPL_PythonAddArg(args, 'u', u, rc=status)
+!    call MAPL_PythonAddArg(args, 'dtdt', dtdt, rc=status)
+!    call MAPL_PythonCall('pyMLINC.core', 'run', args, comm=comm, rc=status)
+!
+! MAPL_PythonClearArgs(args) removes all arguments so args can be reused.
+!
+! Arrays are shared with Python (no copy) and must stay allocated, at the same
+! address, until the last MAPL_PythonCall that uses args. Scalars and strings
+! are copied when added. With device='gpu', arrays are copied to the GPU
+! (cupy) for the call and the writable ones copied back.
 
-   use mapl_VerticalGrid_mod, only: mapl_VerticalGrid => VerticalGrid
-   use mapl_VerticalGrid_mod, only: MAPL_VERTICAL_GRID_NOT_FOUND => VERTICAL_GRID_NOT_FOUND
-   use mapl_VerticalGridSpec_mod, only: mapl_VerticalGridSpec => VerticalGridSpec
-   use mapl_VerticalGridFactory_mod, only: mapl_VerticalGridFactory => VerticalGridFactory
-   use mapl_BasicVerticalGrid_mod, only: mapl_BasicVerticalGrid => BasicVerticalGrid
-   use mapl_BasicVerticalGrid_mod, only: mapl_BasicVerticalGridSpec => BasicVerticalGridSpec
-   use mapl_BasicVerticalGrid_mod, only: mapl_BasicVerticalGridFactory => BasicVerticalGridFactory
-   use mapl_VerticalGridManager_mod, only: mapl_VerticalGridManager => VerticalGridManager
-   use mapl_VerticalGridManager_mod, only: mapl_get_vertical_grid_manager => get_vertical_grid_manager
+module mapl_PythonCall_api
+
+   use mapl_PythonCall_mod, only: MAPL_PythonArgs => PythonArgs
+   use mapl_PythonCall_mod, only: MAPL_PythonAddArg => PythonAddArg
+   use mapl_PythonCall_mod, only: MAPL_PythonClearArgs => PythonClearArgs
+   use mapl_PythonCall_mod, only: MAPL_PythonCall => PythonCall
+   use mapl_PythonCall_mod, only: MAPL_PythonCheck => PythonCheck
 
    implicit none
    private
 
-   ! Abstract base types
-   public :: mapl_VerticalGrid
-   public :: mapl_VerticalGridSpec
-   public :: mapl_VerticalGridFactory
+   public :: MAPL_PythonArgs
+   public :: MAPL_PythonAddArg
+   public :: MAPL_PythonClearArgs
+   public :: MAPL_PythonCall
+   public :: MAPL_PythonCheck
 
-   ! Concrete basic implementation
-   public :: mapl_BasicVerticalGrid
-   public :: mapl_BasicVerticalGridSpec
-   public :: mapl_BasicVerticalGridFactory
-
-   ! Manager
-   public :: mapl_VerticalGridManager
-   public :: mapl_get_vertical_grid_manager
-
-   ! Parameters
-   public :: MAPL_VERTICAL_GRID_NOT_FOUND
-
-end module mapl_vertical_grid_api
+end module mapl_PythonCall_api
