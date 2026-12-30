@@ -1,133 +1,214 @@
-! Export umbrella for the MAPL utils layer.
-! Defines the public API of utils/ for external consumers.
-! Directly imports from leaf modules and re-exports only the intended public symbols.
-module mapl_utils_api
+! Public Export umbrella for the MAPL.enums layer.
+! All enum entities carry the MAPL_ prefix.
+! This is what mapl/MAPL.F90 imports from.
+module mapl_enums_api
+   ! ConservationType
+   use mapl_ConservationType_mod, only: MAPL_CONSERVE_NONE     => CONSERVE_NONE
+   use mapl_ConservationType_mod, only: MAPL_CONSERVE_MASS     => CONSERVE_MASS
+   use mapl_ConservationType_mod, only: MAPL_CONSERVE_ENERGY   => CONSERVE_ENERGY
+   use mapl_ConservationType_mod, only: MAPL_CONSERVE_MOMENTUM => CONSERVE_MOMENTUM
+   use mapl_ConservationType_mod, only: MAPL_ConservationType   => ConservationType
 
-   ! Error handling
-   use mapl_ErrorHandling_mod
+   ! NormalizationType
+   use mapl_NormalizationType_mod, only: MAPL_NORMALIZE_NONE => NORMALIZE_NONE
+   use mapl_NormalizationType_mod, only: MAPL_NORMALIZE_DELP => NORMALIZE_DELP
+   use mapl_NormalizationType_mod, only: MAPL_NORMALIZE_DZ   => NORMALIZE_DZ
+   use mapl_NormalizationType_mod, only: MAPL_NormalizationType => NormalizationType
+   use mapl_NormalizationType_mod, only: operator(==), operator(/=)
 
-   ! Keyword enforcer (abstract sentinel type)
-   use mapl_KeywordEnforcer_mod, only: mapl_KeywordEnforcer => KeywordEnforcer
+   ! QuantityType
+   use mapl_QuantityType_mod, only: MAPL_QuantityType            => QuantityType
+   use mapl_QuantityType_mod, only: MAPL_MixingRatioBasis        => MixingRatioBasis
+   use mapl_QuantityType_mod, only: MAPL_QUANTITY_UNKNOWN        => QUANTITY_UNKNOWN
+   use mapl_QuantityType_mod, only: MAPL_QUANTITY_MIXING_RATIO   => QUANTITY_MIXING_RATIO
+   use mapl_QuantityType_mod, only: MAPL_QUANTITY_CONCENTRATION  => QUANTITY_CONCENTRATION
+   use mapl_QuantityType_mod, only: MAPL_QUANTITY_TEMPERATURE    => QUANTITY_TEMPERATURE
+   use mapl_QuantityType_mod, only: MAPL_QUANTITY_PRESSURE       => QUANTITY_PRESSURE
+   use mapl_QuantityType_mod, only: MAPL_QUANTITY_EXTENSIVE      => QUANTITY_EXTENSIVE
+   use mapl_QuantityType_mod, only: MAPL_BASIS_NONE              => BASIS_NONE
+   use mapl_QuantityType_mod, only: MAPL_BASIS_WET_MASS          => BASIS_WET_MASS
+   use mapl_QuantityType_mod, only: MAPL_BASIS_DRY_MASS          => BASIS_DRY_MASS
+   use mapl_QuantityType_mod, only: MAPL_BASIS_VOLUME            => BASIS_VOLUME
+   use mapl_QuantityType_mod, only: operator(==), operator(/=)
 
-   ! OS / filesystem
-   use mapl_os_mod, only: &
-      & mapl_GetCurrentWorkingDirectory => GetCurrentWorkingDirectory, &
-      & mapl_ChangeDirectory => ChangeDirectory, &
-      & mapl_MakeDirectory => MakeDirectory, &
-      & mapl_DirectoryExists => DirectoryExists, &
-      & mapl_RemoveDirectory => RemoveDirectory, &
-      & mapl_RemoveFile => RemoveFile, &
-      & mapl_PushDirectory => PushDirectory, &
-      & mapl_PopDirectory => PopDirectory, &
-      & mapl_ClearDirectoryStack => ClearDirectoryStack, &
-      & mapl_PathJoin => PathJoin, &
-      & mapl_MakeSymbolicLink => MakeSymbolicLink
-   use mapl_DirPath_mod
-   use mapl_FileSystemUtilities_mod
-   use mapl_DSO_Utilities_mod
+   ! VectorBasisKind
+   use mapl_VectorBasisKind_mod, only: MAPL_VECTOR_BASIS_KIND_INVALID => VECTOR_BASIS_KIND_INVALID
+   use mapl_VectorBasisKind_mod, only: MAPL_VECTOR_BASIS_KIND_GRID    => VECTOR_BASIS_KIND_GRID
+   use mapl_VectorBasisKind_mod, only: MAPL_VECTOR_BASIS_KIND_NS      => VECTOR_BASIS_KIND_NS
+   use mapl_VectorBasisKind_mod, only: MAPL_VectorBasisKind            => VectorBasisKind
+   use mapl_VectorBasisKind_mod, only: operator(==), operator(/=)
 
-   ! Numeric utilities
-   use mapl_Hash_mod
-   use mapl_MinMax_mod
-   use mapl_Range_mod
-   use mapl_Sort_mod
-   use mapl_Interp_mod
+   ! ValidationMode
+   use mapl_ValidationMode_mod, only: MAPL_VALIDATION_MODE_PERMISSIVE => VALIDATION_MODE_PERMISSIVE
+   use mapl_ValidationMode_mod, only: MAPL_VALIDATION_MODE_STRICT     => VALIDATION_MODE_STRICT
+   use mapl_ValidationMode_mod, only: MAPL_ValidationMode              => ValidationMode
 
-   ! Time utilities
-   use mapl_TimeUtilities_mod, only: mapl_PackDate => PackDate
-   use mapl_TimeUtilities_mod, only: mapl_PackDateTime => PackDateTime
-   use mapl_TimeUtilities_mod, only: mapl_UnpackDate => UnpackDate
+   ! VerificationStatus
+   use mapl_VerificationStatus_mod, only: MAPL_VERIFICATION_STATUS_UNVERIFIED   => VERIFICATION_STATUS_UNVERIFIED
+   use mapl_VerificationStatus_mod, only: MAPL_VERIFICATION_STATUS_VERIFIED     => VERIFICATION_STATUS_VERIFIED
+   use mapl_VerificationStatus_mod, only: MAPL_VERIFICATION_STATUS_CF_COMPLIANT => VERIFICATION_STATUS_CF_COMPLIANT
+   use mapl_VerificationStatus_mod, only: MAPL_VerificationStatus                => VerificationStatus
 
-   ! Use only the intended public API from ISO8601 to avoid conflicts
-   ! with is_valid_date/is_valid_time already exported by mapl_TimeUtils_mod
-   use mapl_ISO8601_DateTime_mod, only: mapl_convert_ISO8601_to_integer_time => convert_ISO8601_to_integer_time
-   use mapl_ISO8601_DateTime_mod, only: mapl_convert_ISO8601_to_integer_date => convert_ISO8601_to_integer_date
-   use mapl_ISO8601_DateTime_mod, only: mapl_ISO8601Date => ISO8601Date
-   use mapl_ISO8601_DateTime_mod, only: mapl_ISO8601Time => ISO8601Time
-   use mapl_ISO8601_DateTime_mod, only: mapl_ISO8601DateTime => ISO8601DateTime
-   use mapl_ISO8601_DateTime_mod, only: mapl_ISO8601Duration => ISO8601Duration
-   use mapl_ISO8601_DateTime_mod, only: mapl_ISO8601Interval => ISO8601Interval
-   use mapl_DateTime_Parsing_mod
-   use mapl_Sleep_mod
-   use mapl_CRC32_mod, only: &
-      & mapl_CRC32 => CRC32, &
-      & mapl_CRC32File => CRC32File, &
-      & mapl_CRC32Hex => CRC32Hex
-   use mapl_CF_Time_mod
+   ! GenericPhases
+   use mapl_GenericPhases_mod, only: MAPL_GENERIC_INIT_PHASE_SEQUENCE  => GENERIC_INIT_PHASE_SEQUENCE
+   use mapl_GenericPhases_mod, only: MAPL_GENERIC_INIT_SET_CLOCK       => GENERIC_INIT_SET_CLOCK
+   use mapl_GenericPhases_mod, only: MAPL_GENERIC_INIT_GEOM_A          => GENERIC_INIT_GEOM_A
+   use mapl_GenericPhases_mod, only: MAPL_GENERIC_INIT_GEOM_B          => GENERIC_INIT_GEOM_B
+    use mapl_GenericPhases_mod, only: MAPL_GENERIC_INIT_ADVERTISE       => GENERIC_INIT_ADVERTISE
+    use mapl_GenericPhases_mod, only: MAPL_GENERIC_INIT_MODIFY_ADVERTISED => GENERIC_INIT_MODIFY_ADVERTISED
+    use mapl_GenericPhases_mod, only: MAPL_GENERIC_INIT_REALIZE_PROVIDED => GENERIC_INIT_REALIZE_PROVIDED
+    use mapl_GenericPhases_mod, only: MAPL_GENERIC_INIT_ACCEPT_TRANSFER => GENERIC_INIT_ACCEPT_TRANSFER
+    use mapl_GenericPhases_mod, only: MAPL_GENERIC_INIT_REALIZE_ACCEPTED => GENERIC_INIT_REALIZE_ACCEPTED
+    use mapl_GenericPhases_mod, only: MAPL_GENERIC_INIT_GRAPH_FREEZE    => GENERIC_INIT_GRAPH_FREEZE
+    use mapl_GenericPhases_mod, only: MAPL_GENERIC_INIT_READ_RESTART    => GENERIC_INIT_READ_RESTART
+   use mapl_GenericPhases_mod, only: MAPL_GENERIC_INIT_USER            => GENERIC_INIT_USER
+   use mapl_GenericPhases_mod, only: MAPL_GENERIC_RUN_OFFSET           => GENERIC_RUN_OFFSET
+   use mapl_GenericPhases_mod, only: MAPL_GENERIC_RUN_CLOCK_ADVANCE    => GENERIC_RUN_CLOCK_ADVANCE
+   use mapl_GenericPhases_mod, only: MAPL_GENERIC_RUN_USER             => GENERIC_RUN_USER
+   use mapl_GenericPhases_mod, only: MAPL_GENERIC_FINALIZE_USER        => GENERIC_FINALIZE_USER
+   use mapl_GenericPhases_mod, only: MAPL_GENERIC_INTERNAL_READ_RESTART  => GENERIC_INTERNAL_READ_RESTART
+   use mapl_GenericPhases_mod, only: MAPL_GENERIC_INTERNAL_WRITE_RESTART => GENERIC_INTERNAL_WRITE_RESTART
 
-   ! Keys for ESMF_Info objects used in MAPL. See module for keys.
-   use mapl_esmf_info_keys_mod
+   ! CouplerPhases
+   use mapl_CouplerPhases_mod, only: MAPL_GENERIC_COUPLER_INITIALIZE    => GENERIC_COUPLER_INITIALIZE
+   use mapl_CouplerPhases_mod, only: MAPL_GENERIC_COUPLER_UPDATE        => GENERIC_COUPLER_UPDATE
+   use mapl_CouplerPhases_mod, only: MAPL_GENERIC_COUPLER_INVALIDATE    => GENERIC_COUPLER_INVALIDATE
+   use mapl_CouplerPhases_mod, only: MAPL_GENERIC_COUPLER_CLOCK_ADVANCE => GENERIC_COUPLER_CLOCK_ADVANCE
 
-   ! Validation
-   use mapl_Validation_mod
+   ! StateItemAllocation
+   use mapl_StateItemAllocation_mod, only: MAPL_StateItemAllocation              => StateItemAllocation
+   use mapl_StateItemAllocation_mod, only: MAPL_STATEITEM_ALLOCATION_INVALID   => STATEITEM_ALLOCATION_INVALID
+   use mapl_StateItemAllocation_mod, only: MAPL_STATEITEM_ALLOCATION_CREATED   => STATEITEM_ALLOCATION_CREATED
+   use mapl_StateItemAllocation_mod, only: MAPL_STATEITEM_ALLOCATION_INACTIVE  => STATEITEM_ALLOCATION_INACTIVE
+   use mapl_StateItemAllocation_mod, only: MAPL_STATEITEM_ALLOCATION_ACTIVE    => STATEITEM_ALLOCATION_ACTIVE
+   use mapl_StateItemAllocation_mod, only: MAPL_STATEITEM_ALLOCATION_ALLOCATED => STATEITEM_ALLOCATION_ALLOCATED
+   use mapl_StateItemAllocation_mod, only: operator(==), operator(/=), operator(<), operator(>=)
 
-   ! Memory info
-   use mapl_MemInfo_mod, only: mapl_MemInfo => MemInfo
-   use mapl_MemInfo_mod, only: mapl_MemInfoWrite => MemInfoWrite
-   use mapl_TimeUtilities_mod
+   ! FieldBundleType_Flag
+   use mapl_FieldBundleType_Flag_mod, only: MAPL_FieldBundleType_Flag               => FieldBundleType_Flag
+   use mapl_FieldBundleType_Flag_mod, only: MAPL_FIELDBUNDLETYPE_BASIC              => FIELDBUNDLETYPE_BASIC
+   use mapl_FieldBundleType_Flag_mod, only: MAPL_FIELDBUNDLETYPE_VECTOR             => FIELDBUNDLETYPE_VECTOR
+   use mapl_FieldBundleType_Flag_mod, only: MAPL_FIELDBUNDLETYPE_BRACKET            => FIELDBUNDLETYPE_BRACKET
+   use mapl_FieldBundleType_Flag_mod, only: MAPL_FIELDBUNDLETYPE_VECTORBRACKET      => FIELDBUNDLETYPE_VECTORBRACKET
+   use mapl_FieldBundleType_Flag_mod, only: MAPL_FIELDBUNDLETYPE_SERVICE            => FIELDBUNDLETYPE_SERVICE
+   use mapl_FieldBundleType_Flag_mod, only: MAPL_FIELDBUNDLETYPE_SERVICE_AGGREGATE  => FIELDBUNDLETYPE_SERVICE_AGGREGATE
+   use mapl_FieldBundleType_Flag_mod, only: MAPL_FIELDBUNDLETYPE_SERVICE_SEPARATE   => FIELDBUNDLETYPE_SERVICE_SEPARATE
+   use mapl_FieldBundleType_Flag_mod, only: MAPL_FIELDBUNDLETYPE_INVALID            => FIELDBUNDLETYPE_INVALID
+   use mapl_FieldBundleType_Flag_mod, only: operator(==), operator(/=)
 
-   implicit none
+   ! Vertical enums
+   ! VerticalStaggerLoc
+   ! TODO: pchakrab - remove aliases once GEOS is updated to use the prefixed enums
+   use mapl_VerticalStaggerLoc_mod, only: MAPL_VerticalStaggerLoc       => VerticalStaggerLoc
+   use mapl_VerticalStaggerLoc_mod, only: MAPL_VERTICAL_STAGGER_NONE    => VERTICAL_STAGGER_NONE
+   use mapl_VerticalStaggerLoc_mod, only: MAPL_VERTICAL_STAGGER_EDGE    => VERTICAL_STAGGER_EDGE
+   use mapl_VerticalStaggerLoc_mod, only: MAPL_VERTICAL_STAGGER_CENTER  => VERTICAL_STAGGER_CENTER
+   use mapl_VerticalStaggerLoc_mod, only: MAPL_VERTICAL_STAGGER_MIRROR  => VERTICAL_STAGGER_MIRROR
+   use mapl_VerticalStaggerLoc_mod, only: MAPL_VERTICAL_STAGGER_INVALID => VERTICAL_STAGGER_INVALID
+
+   ! VerticalAlignment
+   use mapl_VerticalAlignment_mod, only: MAPL_VerticalAlignment => VerticalAlignment
+   use mapl_VerticalAlignment_mod, only: MAPL_VALIGN_WITH_GRID => VALIGN_WITH_GRID
+   use mapl_VerticalAlignment_mod, only: MAPL_VALIGN_UP => VALIGN_UP
+   use mapl_VerticalAlignment_mod, only: MAPL_VALIGN_DOWN => VALIGN_DOWN
+   use mapl_VerticalAlignment_mod, only: MAPL_VALIGN_INVALID => VALIGN_INVALID
+
+   use mapl_QuantityTypeMetadata_mod, mapl_QuantityTypeMetadata => QuantityTypeMetadata, &
+        mapl_MakeQuantityTypeMetadata => make_QuantityTypeMetadata
+   use mapl_NormalizationMetadata_mod, mapl_NormalizationMetadata => NormalizationMetadata, &
+        mapl_MakeNormalizationMetadata => make_NormalizationMetadata
+   use mapl_ConservationMetadata_mod, mapl_ConservationMetadata => ConservationMetadata, &
+        mapl_MakeConservationMetadata => make_ConservationMetadata
+   implicit none(type, external)
    private
 
-   ! Error handling
-   public :: MAPL_Assert
-   public :: MAPL_Verify
-   public :: MAPL_Return
-   public :: MAPL_Deprecated
-   public :: MAPL_SetFailOnDeprecated
-   public :: MAPL_abort
-   public :: MAPL_set_abort_handler
-   public :: MAPL_SUCCESS
-   public :: MAPL_UNKNOWN_ERROR
-   public :: MAPL_NO_SUCH_PROPERTY
-   public :: MAPL_NO_SUCH_VARIABLE
-   public :: MAPL_TYPE_MISMATCH
-   public :: MAPL_UNSUPPORTED_TYPE
-   public :: MAPL_VALUE_NOT_SUPPORTED
-   public :: MAPL_NO_DEFAULT_VALUE
-   public :: MAPL_DUPLICATE_KEY
-   public :: MAPL_STRING_TOO_SHORT
+   ! CouplerPhases
+   public :: MAPL_GENERIC_COUPLER_INITIALIZE, MAPL_GENERIC_COUPLER_UPDATE
+   public :: MAPL_GENERIC_COUPLER_INVALIDATE, MAPL_GENERIC_COUPLER_CLOCK_ADVANCE
 
-   ! Keyword enforcer
-   public :: mapl_KeywordEnforcer
+   ! GenericPhases
+   public :: MAPL_GENERIC_INIT_PHASE_SEQUENCE
+   public :: MAPL_GENERIC_INIT_SET_CLOCK
+   public :: MAPL_GENERIC_INIT_GEOM_A
+    public :: MAPL_GENERIC_INIT_GEOM_B
+    public :: MAPL_GENERIC_INIT_ADVERTISE
+    public :: MAPL_GENERIC_INIT_MODIFY_ADVERTISED
+    public :: MAPL_GENERIC_INIT_REALIZE_PROVIDED
+    public :: MAPL_GENERIC_INIT_ACCEPT_TRANSFER
+    public :: MAPL_GENERIC_INIT_REALIZE_ACCEPTED
+    public :: MAPL_GENERIC_INIT_GRAPH_FREEZE
+    public :: MAPL_GENERIC_INIT_READ_RESTART
+   public :: MAPL_GENERIC_INIT_USER
 
-   ! OS / filesystem
-   public :: mapl_GetCurrentWorkingDirectory
-   public :: mapl_ChangeDirectory
-   public :: mapl_MakeDirectory
-   public :: mapl_DirectoryExists
-   public :: mapl_RemoveDirectory
-   public :: mapl_RemoveFile
-   public :: mapl_PushDirectory
-   public :: mapl_PopDirectory
-   public :: mapl_ClearDirectoryStack
-   public :: mapl_PathJoin
-   public :: mapl_MakeSymbolicLink
-   public :: get_file_extension
-   public :: get_file_basename
+   ! Run phases
+   public :: MAPL_GENERIC_RUN_OFFSET
+   public :: MAPL_GENERIC_RUN_CLOCK_ADVANCE
+   public :: MAPL_GENERIC_RUN_USER
 
-   ! Checksum
-   public :: mapl_CRC32
-   public :: mapl_CRC32File
-   public :: mapl_CRC32Hex
+   ! Finalize phases
+   public :: MAPL_GENERIC_FINALIZE_USER
 
-   ! Memory info
-   public :: mapl_MemInfo
-   public :: mapl_MemInfoWrite
+   ! Internal (in-memory) checkpoint phases
+   public :: MAPL_GENERIC_INTERNAL_READ_RESTART
+   public :: MAPL_GENERIC_INTERNAL_WRITE_RESTART
 
-   ! Time utilities
-   public :: mapl_PackDate
-   public :: mapl_PackDateTime
-   public :: mapl_UnpackDate
+   ! StateItemAllocation
+   public :: MAPL_StateItemAllocation
+   public :: MAPL_STATEITEM_ALLOCATION_INVALID, MAPL_STATEITEM_ALLOCATION_CREATED
+   public :: MAPL_STATEITEM_ALLOCATION_INACTIVE, MAPL_STATEITEM_ALLOCATION_ACTIVE
+!#   public :: MAPL_STATEITEM_ALLOCATION_CONNECTED
+   public :: MAPL_STATEITEM_ALLOCATION_ALLOCATED
+   public :: operator(==), operator(/=), operator(<), operator(>=)
 
-   ! ISO8601 date/time conversion
-   public :: mapl_convert_ISO8601_to_integer_time
-   public :: mapl_convert_ISO8601_to_integer_date
-   ! ISO8601 date/time data types
-   public :: mapl_ISO8601Date
-   public :: mapl_ISO8601Time
-   public :: mapl_ISO8601DateTime
-   public :: mapl_ISO8601Duration
-   public :: mapl_ISO8601Interval
+   ! FieldBundleType_Flag
+   public :: MAPL_FieldBundleType_Flag
+   public :: MAPL_FIELDBUNDLETYPE_BASIC, MAPL_FIELDBUNDLETYPE_VECTOR
+   public :: MAPL_FIELDBUNDLETYPE_BRACKET, MAPL_FIELDBUNDLETYPE_VECTORBRACKET
+   public :: MAPL_FIELDBUNDLETYPE_SERVICE, MAPL_FIELDBUNDLETYPE_SERVICE_AGGREGATE
+   public :: MAPL_FIELDBUNDLETYPE_SERVICE_SEPARATE, MAPL_FIELDBUNDLETYPE_INVALID
 
-end module mapl_utils_api
+   ! VectorBasisKind
+   public :: MAPL_VectorBasisKind
+   public :: MAPL_VECTOR_BASIS_KIND_INVALID, MAPL_VECTOR_BASIS_KIND_GRID
+   public :: MAPL_VECTOR_BASIS_KIND_NS
+
+   ! Vertical stagger locations
+   ! TODO: pchakrab - remove aliases once GEOS is updated to use the prefixed enums
+   public :: MAPL_VerticalStaggerLoc
+   public :: MAPL_VERTICAL_STAGGER_NONE
+   public :: MAPL_VERTICAL_STAGGER_EDGE
+   public :: MAPL_VERTICAL_STAGGER_CENTER
+   public :: MAPL_VERTICAL_STAGGER_MIRROR
+   public :: MAPL_VERTICAL_STAGGER_INVALID
+
+   ! Vertical alignment
+   public :: MAPL_VerticalAlignment
+   public :: MAPL_VALIGN_WITH_GRID
+   public :: MAPL_VALIGN_UP
+   public :: MAPL_VALIGN_DOWN
+   public :: MAPL_VALIGN_INVALID
+
+   ! ConservationType
+   public :: MAPL_ConservationType
+   public :: MAPL_CONSERVE_NONE, MAPL_CONSERVE_MASS
+   public :: MAPL_CONSERVE_ENERGY, MAPL_CONSERVE_MOMENTUM
+
+   ! NormalizationType
+   public :: MAPL_NormalizationType
+   public :: MAPL_NORMALIZE_NONE, MAPL_NORMALIZE_DELP, MAPL_NORMALIZE_DZ
+
+   ! QuantityType
+   public :: MAPL_QuantityType, MAPL_MixingRatioBasis
+   public :: MAPL_QUANTITY_UNKNOWN, MAPL_QUANTITY_MIXING_RATIO
+   public :: MAPL_QUANTITY_CONCENTRATION, MAPL_QUANTITY_TEMPERATURE
+   public :: MAPL_QUANTITY_PRESSURE, MAPL_QUANTITY_EXTENSIVE
+   public :: MAPL_BASIS_NONE, MAPL_BASIS_WET_MASS, MAPL_BASIS_DRY_MASS, MAPL_BASIS_VOLUME
+
+   public :: mapl_QuantityTypeMetadata
+   public :: mapl_MakeQuantityTypeMetadata
+
+   public :: mapl_NormalizationMetadata
+   public :: mapl_MakeNormalizationMetadata
+   public :: mapl_ConservationMetadata
+   public :: mapl_MakeConservationMetadata
+end module mapl_enums_api
