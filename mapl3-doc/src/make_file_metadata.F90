@@ -1,12 +1,13 @@
 #include "MAPL.h"
 
-submodule (mapl_EASEGeomSpec_mod) make_file_metadata_smod
-   use mapl_GeomSpec_mod
-   use mapl_EASECoords_mod
+submodule (mapl_LatLonGeomSpec_mod) make_file_metadata_smod
+
+   use mapl_LonAxis_mod
+   use mapl_LatAxis_mod
    use mapl_ErrorHandling_mod
-   use pfio
+   use pFIO
    use mapl_KeywordEnforcer_mod, only: KE => KeywordEnforcer
-   use, intrinsic :: iso_fortran_env, only: REAL64
+
    implicit none (type, external)
 
 contains
@@ -15,37 +16,33 @@ contains
         result(file_metadata)
       use mapl_KeywordEnforcer_mod
       type(FileMetadata) :: file_metadata
-      class(EASEGeomSpec), intent(in) :: this
+      class(LatLonGeomSpec), intent(in) :: this
       class(KE), optional, intent(in) :: unusable
       integer, optional, intent(in) :: chunksizes(:)
       integer, optional, intent(out) :: rc
 
-      integer :: status
-      integer :: im, jm
+      type(LonAxis) :: lon_axis
+      type(LatAxis) :: lat_axis
       type(Variable) :: v
-      real(kind=REAL64), allocatable :: lon_cen(:), lat_cen(:)
 
-      call compute_lons(this, centers=lon_cen, _RC)
-      call compute_lats(this, centers=lat_cen, _RC)
+      lon_axis = this%get_lon_axis()
+      lat_axis = this%get_lat_axis()
 
-      im = this%get_im_world(_RC)
-      jm = this%get_jm_world(_RC)
+      call file_metadata%add_dimension('lon', lon_axis%get_extent())
+      call file_metadata%add_dimension('lat', lat_axis%get_extent())
 
-      call file_metadata%add_dimension('lon', im)
-      call file_metadata%add_dimension('lat', jm)
-
-      ! Longitude coordinate variable
+      ! Coordinate variables
       v = Variable(type=PFIO_REAL64, dimensions='lon', chunksizes=chunksizes)
       call v%add_attribute('long_name', 'longitude')
       call v%add_attribute('units', 'degrees_east')
-      call v%add_const_value(UnlimitedEntity(lon_cen))
+      call v%add_const_value(UnlimitedEntity(lon_axis%get_centers()))
+
       call file_metadata%add_variable('lon', v)
 
-      ! Latitude coordinate variable
       v = Variable(type=PFIO_REAL64, dimensions='lat', chunksizes=chunksizes)
       call v%add_attribute('long_name', 'latitude')
       call v%add_attribute('units', 'degrees_north')
-      call v%add_const_value(UnlimitedEntity(lat_cen))
+      call v%add_const_value(UnlimitedEntity(lat_axis%get_centers()))
       call file_metadata%add_variable('lat', v)
 
       _RETURN(_SUCCESS)
