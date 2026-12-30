@@ -1,16 +1,16 @@
 #include "MAPL.h"
-submodule (mapl_LatLonGeomSpec_mod) make_geom_smod
 
+submodule (mapl_EASEGeomSpec_mod) make_geom_smod
+   use mapl_GeomSpec_mod
    use mapl_ErrorHandling_mod
    use esmf
-
    implicit none (type, external)
 
 contains
 
    module function make_geom(this, rc) result(geom)
       type(ESMF_Geom) :: geom
-      class(LatLonGeomSpec), intent(in) :: this
+      class(EASEGeomSpec), intent(in) :: this
       integer, optional, intent(out) :: rc
 
       integer :: status

@@ -94,7 +94,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title=" 0.1% of total for procedures.">37 statements</a>
+                 title=" 0.1% of total for procedures.">42 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -184,7 +184,7 @@ techniques and mathematical modeling techniques.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-lons"></span>
+              <span class="anchor" id="variable-lons~6"></span>
               real(kind=dp),
             </td>
 <td></td>
@@ -199,7 +199,7 @@ techniques and mathematical modeling techniques.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-lats"></span>
+              <span class="anchor" id="variable-lats~6"></span>
               real(kind=dp),
             </td>
 <td></td>
@@ -229,7 +229,7 @@ techniques and mathematical modeling techniques.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-nymd"></span>
+              <span class="anchor" id="variable-nymd~5"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -244,7 +244,7 @@ techniques and mathematical modeling techniques.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-nhms"></span>
+              <span class="anchor" id="variable-nhms~5"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -259,7 +259,7 @@ techniques and mathematical modeling techniques.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-deltat"></span>
+              <span class="anchor" id="variable-deltat~2"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -274,7 +274,7 @@ techniques and mathematical modeling techniques.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-rc~703"></span>
+              <span class="anchor" id="variable-rc~303"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -578,7 +578,14 @@ large graphs.</div>
 <span class="k">      CALL </span><span class="n">get_time</span><span class="p">(</span><span class="n">Sat</span><span class="p">,</span><span class="w"> </span><span class="n">nymd</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">nhms</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">s_fraction2day</span><span class="p">,</span><span class="w"> </span><span class="n">sim_start</span><span class="p">)</span><span class="w"> </span><span class="c">! handle time </span>
 <span class="w">      </span><span class="k">CALL </span><span class="n">get_time</span><span class="p">(</span><span class="n">Sat</span><span class="p">,</span><span class="w"> </span><span class="n">nymd</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">nhms</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">e_fraction2day</span><span class="p">,</span><span class="w"> </span><span class="n">sim_end</span><span class="p">)</span>
 
-<span class="w">      </span><span class="n">time_day</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">deltat</span><span class="o">/</span><span class="p">(</span><span class="mi">2</span><span class="mf">4.0</span><span class="o">*</span><span class="mi">6</span><span class="mf">0.0</span><span class="o">*</span><span class="mi">6</span><span class="mf">0.0</span><span class="p">)</span><span class="w">  </span><span class="c">!()()()()</span>
+<span class="w">      </span><span class="c">! built_vecsize never terminates for a non-positive step.</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">deltat</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">         write</span><span class="p">(</span><span class="n">ERROR_UNIT</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s2">"Error: time step must be positive"</span>
+<span class="w">         </span><span class="n">rc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">91</span>
+<span class="w">         </span><span class="k">return</span>
+<span class="k">      end if</span>
+
+<span class="k">      </span><span class="n">time_day</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">deltat</span><span class="o">/</span><span class="p">(</span><span class="mi">2</span><span class="mf">4.0</span><span class="o">*</span><span class="mi">6</span><span class="mf">0.0</span><span class="o">*</span><span class="mi">6</span><span class="mf">0.0</span><span class="p">)</span><span class="w">  </span><span class="c">!()()()()</span>
 <span class="w">      </span><span class="k">CALL </span><span class="n">built_vecsize</span><span class="p">(</span><span class="n">sim_start</span><span class="p">,</span><span class="w"> </span><span class="n">sim_end</span><span class="p">,</span><span class="w"> </span><span class="n">time_day</span><span class="p">,</span><span class="w"> </span><span class="n">say</span><span class="p">)</span><span class="w"> </span><span class="c">! ()()()()()</span>
 
 <span class="w">      </span><span class="k">ALLOCATE</span><span class="p">(</span><span class="n">lons</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">say</span><span class="p">),</span><span class="w">  </span><span class="nb">stat</span><span class="o">=</span><span class="n">ierr1</span><span class="p">)</span><span class="w"> </span><span class="c">! deallocate in the driver</span>
@@ -619,7 +626,7 @@ large graphs.</div>
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-30T15:40:04.038767+0000             </p>
+ on 2026-12-30T17:42:17.865417+0000             </p>
           </div>
         </div>
         <br>
